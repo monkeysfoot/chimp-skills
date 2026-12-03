@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec With Advisors"
+  short_description: "Brief to build-ready SPEC.md, with one advisor pass"
+policy:
+  allow_implicit_invocation: false

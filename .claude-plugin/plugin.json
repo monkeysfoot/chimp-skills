@@ -1,13 +1,10 @@
 {
-  "name": "mattpocock-skills",
+  "name": "chimp-skills",
   "version": "1.3.2",
-  "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+  "description": "Chimp agent skills for real engineering (a fork of mattpocock/skills): grilling, spec/ticket flows, spec-with-advisors, TDD, code review, domain modelling and more.",
   "author": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Chimp"
   },
-  "homepage": "https://www.aihero.dev/s/skills-newsletter",
-  "repository": "https://github.com/mattpocock/skills",
   "license": "MIT",
   "keywords": [
     "engineering",
@@ -19,14 +16,15 @@
     "productivity"
   ],
   "skills": [
-    "./skills/engineering/ask-matt",
+    "./skills/engineering/ask-chimp",
     "./skills/engineering/diagnosing-bugs",
     "./skills/engineering/grill-with-docs",
     "./skills/engineering/triage",
     "./skills/engineering/improve-codebase-architecture",
-    "./skills/engineering/setup-matt-pocock-skills",
+    "./skills/engineering/setup-chimp-skills",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
+    "./skills/engineering/spec-with-advisors",
     "./skills/engineering/to-tickets",
     "./skills/engineering/wayfinder",
     "./skills/engineering/implement",

@@ -1,10 +1,10 @@
 ---
-name: ask-matt
+name: ask-chimp
 description: Ask which skill or flow fits your situation. A router over the skills in this repo.
 disable-model-invocation: true
 ---
 
-# Ask Matt
+# Ask Chimp
 
 You don't remember every skill, so ask.
 
@@ -26,6 +26,8 @@ The route most work travels. You have an idea and want it built.
      - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.
+
+   **Shortcut: brief in, spec out.** If you'd rather hand over a brief than be grilled, **`/spec-with-advisors`** replaces step 1 and the `/to-spec` half of step 3. A lead answers its own questions, asks you only about choices that change the product or compatibility, runs one concurrent pass of read-only advisors (Adversary, Designer, Port Advisor) as the draft needs, and writes one `SPEC.md`. It handles ports too. It stops there: take the spec into `/to-tickets` or `/implement` in a fresh session.
 
    Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
 
@@ -94,4 +96,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+**`/setup-chimp-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.

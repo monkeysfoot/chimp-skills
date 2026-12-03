@@ -1,15 +1,14 @@
 {
-  "name": "mattpocock",
+  "name": "chimp",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Chimp"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "Chimp skills (a fork of mattpocock/skills), as an installable Claude Code plugin.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "chimp-skills",
       "source": "./",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "description": "Chimp agent skills for real engineering, forked from mattpocock/skills (grilling, spec/ticket flows, spec-with-advisors, TDD, code review, domain modelling and more).",
       "category": "engineering",
       "keywords": [
         "engineering",

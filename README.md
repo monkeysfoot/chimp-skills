@@ -1,16 +1,41 @@
-<p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
-      <img alt="Skills" src="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png" width="369">
-    </picture>
-  </a>
-</p>
+# Chimp Skills: Skills For Real Engineers
 
-# Skills For Real Engineers
+> [!NOTE]
+> **This is a fork.** Chimp Skills is a fork of [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, taken at upstream revision [`1f8d61c`](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) (2026-12-03, plugin version 1.3.2). Every skill, idea and word of prose here started there; the credit is his. Released under the same [MIT license](./LICENSE), with the original copyright notice kept.
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+## Lineage and what changed
+
+```txt
+mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
+        │
+        └── chimp-skills  (this fork)
+              ├── renamed: "Matt" / "Matt Pocock" → "Chimp" throughout the skills
+              └── added:   spec-with-advisors
+```
+
+**The rename.** Every skill from the upstream plugin now uses the name *chimp* where it used *matt* or *Matt Pocock*:
+
+| Upstream | This fork |
+| --- | --- |
+| plugin `mattpocock-skills` | plugin `chimp-skills` |
+| marketplace `mattpocock` | marketplace `chimp` |
+| `/ask-matt` | `/ask-chimp` |
+| `/setup-matt-pocock-skills` | `/setup-chimp-skills` |
+| "Matt", "Matt Pocock" in skill and doc prose | "Chimp" |
+
+The rename is cosmetic. It deliberately leaves alone: [`LICENSE`](./LICENSE) (copyright stays with Matt Pocock), [`CHANGELOG.md`](./CHANGELOG.md) (upstream history), the per-skill `CREDITS.md` files, and every URL into upstream (`github.com/mattpocock/...`, `skills.sh/mattpocock/...`, `aihero.dev/...` docs pages), since rewriting a link would break it. Links in `docs/` to `aihero.dev` therefore point at upstream's published pages, under upstream names. `setup-chimp-skills` still refuses to file issues into `mattpocock/skills`.
+
+**The addition.** [`/spec-with-advisors`](./skills/engineering/spec-with-advisors/SKILL.md) turns a build, feature or port brief into one build-ready `SPEC.md`, using one cooperative pass of read-only advisors, then stops. It adapts upstream's `grilling`, `to-spec`, `tdd` and `domain-modeling`; see its [CREDITS.md](./skills/engineering/spec-with-advisors/CREDITS.md).
+
+```txt
+/spec-with-advisors Add CSV export to the reports page. Admins only. solo
+```
+
+To pull upstream changes: `git remote add upstream https://github.com/mattpocock/skills.git && git fetch upstream && git merge upstream/main`, then re-run the rename on whatever arrives.
+
+The rest of this README is upstream's, lightly adjusted. "I" and "my" below are Matt Pocock speaking about the original skills.
+
+---
 
 My agent skills that I use every day to do real engineering - not vibe coding.
 
@@ -18,13 +43,11 @@ Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit tr
 
 These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
 
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
+Upstream's newsletter covers the original skills: [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
 
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
+## Installation
 
-## Installation (30-second setup)
-
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+This fork is not in `claude-plugins-official`, so install it from its own marketplace. The fork lives at [monkeysfoot/chimp-skills](https://github.com/monkeysfoot/chimp-skills); a local path to a checkout also works. If the upstream `mattpocock-skills` plugin is installed, uninstall it first, or you get every skill twice.
 
 ### 1. Get the skills
 
@@ -32,10 +55,9 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add monkeysfoot/chimp-skills   # or: claude plugin marketplace add /path/to/chimp-skills
+claude plugin install chimp-skills@chimp
 ```
-
-Updates itself by default.
 
 </details>
 
@@ -43,11 +65,9 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add monkeysfoot/chimp-skills
+codex plugin add chimp-skills@chimp
 ```
-
-Updates itself at startup.
 
 </details>
 
@@ -55,21 +75,11 @@ Updates itself at startup.
 <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add monkeysfoot/chimp-skills
+copilot plugin install chimp-skills@chimp
 ```
 
-Then, once, add to `~/.copilot/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
-  }
-}
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/monkeysfoot/chimp-skills`.
 
 </details>
 
@@ -77,11 +87,9 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/monkeysfoot/chimp-skills.git --path skills/engineering
+gemini skills install https://github.com/monkeysfoot/chimp-skills.git --path skills/productivity
 ```
-
-Re-run both commands to update.
 
 </details>
 
@@ -89,14 +97,23 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add monkeysfoot/chimp-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+When the installer asks which skills to take, include `setup-chimp-skills`.
 
 </details>
 
-### 2. Run `/setup-matt-pocock-skills`
+<details>
+<summary><strong>Local symlinks</strong> (this checkout)</summary>
+
+```bash
+scripts/link-skills.sh
+```
+
+</details>
+
+### 2. Run `/setup-chimp-skills`
 
 In your agent, run it once per repo. It will:
 
@@ -216,12 +233,13 @@ Skills I use daily for code work.
 
 **User-invoked**
 
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[ask-chimp](./skills/engineering/ask-chimp/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
+- **[setup-chimp-skills](./skills/engineering/setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
+- **[spec-with-advisors](./skills/engineering/spec-with-advisors/SKILL.md)**: Turn a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks you only about material choices, runs one concurrent pass of read-only advisors, then stops. New in this fork.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
