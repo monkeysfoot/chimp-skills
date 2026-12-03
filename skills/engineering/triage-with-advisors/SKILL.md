@@ -69,11 +69,13 @@ Show the owner the whole batch at once, one block per item:
   Outcome: agent brief, 4 acceptance criteria.  [Adversary: added the zero-row case]
 ```
 
+If any outcome writes to `.out-of-scope/` and the tracker is not the local files in this repo, say so before the decisions: the file changes stay uncommitted for the owner to commit and push, and until they do, a closing comment that links the file points at a version without the new entry.
+
 List owner decisions last, each with your recommendation and the alternative's effect, worded so "yes" accepts every recommendation. Offer the drafted comments in full on request; don't paste them all by default.
 
 Wait for the answer. "Yes" or "apply" applies everything as shown. The owner may approve part of the batch, overturn an item, or answer a decision; apply exactly what they approved. If the owner said "apply" in the invocation, the non-reserved items are pre-approved: apply them without waiting, and still put the owner decisions to them. With no owner able to answer (a headless or delegated run), apply only what was pre-approved, leave everything else as the report, and stop.
 
-Apply in tracker order: labels, comment, then close. Report what was applied, anything skipped and why, which advisors ran (or "solo"), and stop.
+Apply in tracker order: labels, comment, then close. Report what was applied, anything skipped and why, any uncommitted `.out-of-scope/` files to commit, which advisors ran (or "solo"), and stop.
 
 ## Needs-info template
 

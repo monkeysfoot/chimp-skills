@@ -33,6 +33,9 @@ Anything only the reporter knows becomes a `needs-info` question to the reporter
 **Does it fix the bugs it reproduces?**
 No. It writes labels, comments, closes, and `.out-of-scope/` entries, and nothing else. Reproductions run in a disposable copy, never your working tree.
 
+**Does it commit the `.out-of-scope/` entries it writes?**
+No. It never commits or pushes. On a GitHub or GitLab tracker, the approval summary warns you up front, and the final report lists the files to commit, because the closing comment links a file whose new entry isn't on the default branch until you push it.
+
 **What happens in a headless run?**
 It drafts and reports the batch and applies nothing, unless you said `apply` when invoking it; then it applies the items the lead may decide and leaves owner decisions in the report.
 
