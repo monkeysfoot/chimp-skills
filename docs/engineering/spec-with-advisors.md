@@ -28,6 +28,9 @@ One file: `SPEC.md` at the project's spec location, or the project root. If an u
 
 ## Common questions
 
+**What if my brief is thin?**
+It still writes the whole spec, but it won't call it ready. When the problem, the primary user or the scope rests mostly on the lead's own assumptions, the spec is marked `draft, thin brief`, and the handoff opens with the three assumptions most worth checking, each with its alternative. For an idea that isn't a brief yet, it points you to [grill-with-docs](https://aihero.dev/skills-grill-with-docs).
+
 **Does it always run all three advisors?**
 No. The Adversary joins when behaviour has rules or state a counterexample could break, the Designer only for an actual UI journey, the Port Advisor only on ports. A small, well-specified change may get none.
 

@@ -58,6 +58,8 @@ Dispatch every chosen advisor at once, concurrently, each as a subagent started 
 
 For each finding, adopt, adapt or reject it. You own the final wording. Where two advisors conflict, settle the underlying issue with evidence, your delegated judgement, or (only if it is material, per step 2) one focused owner question. A single targeted factual follow-up to an advisor is fine when its answer could change the spec; nothing more. No ballots, vetoes, rounds or audits.
 
+**Thin-brief check.** Before handing off, compare the finished spec with the brief. If the problem, the primary user, or the scope rests mainly on your assumptions rather than owner requirements, or assumptions clearly outnumber owner requirements, the brief was thin: set the status to `draft, thin brief`, and open the handoff with "This spec rests mostly on my assumptions. Check these first:" followed by the three assumptions that would change the most, each with its alternative. If the brief was an idea rather than a brief, suggest `/grill-with-docs` before building. This is a label on the result, not a gate: still write the whole spec.
+
 Finalise the spec, then hand off in a few lines: the spec path, its kind, which advisors ran (or "solo pass, no independent agents" / "solo by owner request" / "none needed"), any open owner decision, and the suggested next step for a fresh session. Then stop.
 
 ## Spec template
@@ -67,7 +69,7 @@ Size it to the problem: a small change may fill each section with a line or two.
 ```md
 # <Name>: Spec
 
-Kind: build | feature | port. Status: ready to build | ready except open owner decisions.
+Kind: build | feature | port. Status: ready to build | ready except open owner decisions | draft, thin brief.
 
 ## Problem and outcome
 Who has the problem, what it is, and what is true once this ships.
