@@ -1,0 +1,5 @@
+interface:
+  display_name: "Triage With Advisors"
+  short_description: "Batch triage with one advisor pass and one approval"
+policy:
+  allow_implicit_invocation: false

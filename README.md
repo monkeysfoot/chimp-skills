@@ -10,7 +10,7 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
         │
         └── chimp-skills  (this fork)
               ├── renamed: "Matt" / "Matt Pocock" → "Chimp" throughout the skills
-              └── added:   spec-with-advisors
+              └── added:   spec-with-advisors, triage-with-advisors
 ```
 
 **The rename.** Every skill from the upstream plugin now uses the name *chimp* where it used *matt* or *Matt Pocock*:
@@ -25,10 +25,16 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
 
 The rename is cosmetic. It deliberately leaves alone: [`LICENSE`](./LICENSE) (copyright stays with Matt Pocock), [`CHANGELOG.md`](./CHANGELOG.md) (upstream history), the per-skill `CREDITS.md` files, and every URL into upstream (`github.com/mattpocock/...`, `skills.sh/mattpocock/...`, `aihero.dev/...` docs pages), since rewriting a link would break it. Links in `docs/` to `aihero.dev` therefore point at upstream's published pages, under upstream names. `setup-chimp-skills` still refuses to file issues into `mattpocock/skills`.
 
-**The addition.** [`/spec-with-advisors`](./skills/engineering/spec-with-advisors/SKILL.md) turns a build, feature or port brief into one build-ready `SPEC.md`, using one cooperative pass of read-only advisors, then stops. It adapts upstream's `grilling`, `to-spec`, `tdd` and `domain-modeling`; see its [CREDITS.md](./skills/engineering/spec-with-advisors/CREDITS.md).
+**The additions.** [`/spec-with-advisors`](./skills/engineering/spec-with-advisors/SKILL.md) turns a build, feature or port brief into one build-ready `SPEC.md`, using one cooperative pass of read-only advisors, then stops. It adapts upstream's `grilling`, `to-spec`, `tdd` and `domain-modeling`; see its [CREDITS.md](./skills/engineering/spec-with-advisors/CREDITS.md).
 
 ```txt
 /spec-with-advisors Add CSV export to the reports page. Admins only. solo
+```
+
+[`/triage-with-advisors`](./skills/engineering/triage-with-advisors/SKILL.md) is its companion for the issue tracker: it triages a batch of incoming issues, has read-only advisors check the drafted outcomes, and asks you to approve the batch once before it applies labels, comments and closes. It adapts upstream's `triage`; see its [CREDITS.md](./skills/engineering/triage-with-advisors/CREDITS.md).
+
+```txt
+/triage-with-advisors everything that needs attention
 ```
 
 To pull upstream changes: `git remote add upstream https://github.com/mattpocock/skills.git && git fetch upstream && git merge upstream/main`, then re-run the rename on whatever arrives.
@@ -236,6 +242,7 @@ Skills I use daily for code work.
 - **[ask-chimp](./skills/engineering/ask-chimp/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
+- **[triage-with-advisors](./skills/engineering/triage-with-advisors/SKILL.md)**: Triage a batch of incoming issues in one go. A lead decides each outcome, one concurrent pass of read-only advisors checks the drafts, and you approve the batch once before anything reaches the tracker. New in this fork.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-chimp-skills](./skills/engineering/setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
