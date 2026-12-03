@@ -61,7 +61,29 @@ This fork is not in `claude-plugins-official`, so install it from its own market
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace add monkeysfoot/chimp-skills   # or: claude plugin marketplace add /path/to/chimp-skills
+# Only if the upstream plugin is installed, or you get every skill twice:
+claude plugin uninstall mattpocock-skills@claude-plugins-official
+
+claude plugin marketplace add monkeysfoot/chimp-skills
+claude plugin install chimp-skills@chimp
+```
+
+Restart Claude Code, or run `/reload-plugins` in a running session. The skills appear namespaced: `/chimp-skills:spec-with-advisors`, `/chimp-skills:triage-with-advisors`, `/chimp-skills:ask-chimp`, and so on.
+
+To pick up later changes:
+
+```bash
+claude plugin marketplace update chimp
+claude plugin update chimp-skills@chimp
+```
+
+A marketplace you add yourself may not update on its own. To have it update automatically, turn on auto-update for the `chimp` marketplace under **`/plugin` → Marketplaces**.
+
+**Hacking on the skills locally.** Install from a clone instead, so your edits take effect without a push:
+
+```bash
+git clone https://github.com/monkeysfoot/chimp-skills.git
+claude plugin marketplace add ./chimp-skills
 claude plugin install chimp-skills@chimp
 ```
 
