@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Spec With Advisors"
+  short_description: "Build a whole spec on one branch, then one advisor pass"
+policy:
+  allow_implicit_invocation: false

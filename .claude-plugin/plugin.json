@@ -1,7 +1,7 @@
 {
   "name": "chimp-skills",
   "version": "1.4.1",
-  "description": "Chimp agent skills for real engineering (a fork of mattpocock/skills): grilling, spec/ticket flows, spec-with-advisors, triage-with-advisors, TDD, code review, domain modelling and more.",
+  "description": "Chimp agent skills for real engineering (a fork of mattpocock/skills): grilling, spec/ticket flows, spec-with-advisors, triage-with-advisors, implement-with-advisors, TDD, code review, domain modelling and more.",
   "author": {
     "name": "Chimp"
   },
@@ -30,6 +30,8 @@
     "./skills/engineering/wayfinder",
     "./skills/engineering/implement",
     "./skills/engineering/implement-spec",
+    "./skills/engineering/implement-with-advisors",
+    "./skills/engineering/implement-spec-with-advisors",
     "./skills/engineering/prototype",
     "./skills/engineering/research",
     "./skills/engineering/domain-modeling",
