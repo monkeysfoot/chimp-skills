@@ -2,7 +2,7 @@
 
 `implement-with-advisors` is [implement](https://aihero.dev/skills-implement) with one extra step: after the work is committed, read-only advisors try to break it before you get it back. It builds test-first with [tdd](https://aihero.dev/skills-tdd), runs the full suite once, and commits, then runs one concurrent advisory pass alongside [code-review](https://aihero.dev/skills-code-review).
 
-The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window). An **Adversary** hunts for an input or sequence that breaks an acceptance criterion while the tests still pass. A **Test Skeptic** asks whether the tests would still pass if the behaviour were wrong. The lead adopts, adapts or rejects each finding, and fixes everything in one commit on top.
+The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window). An **Adversary** hunts for an input or sequence that breaks an acceptance criterion while the tests still pass. A **Test Skeptic** asks whether the tests would still pass if the behaviour were wrong. A **Designer** joins when the diff changes UI: it runs the app in a disposable copy and walks the journey for stalls, lost work and undefined states. The lead adopts, adapts or rejects each finding, and fixes everything in one commit on top.
 
 ## When to reach for it
 
@@ -20,6 +20,7 @@ Reach for it when the work has edge cases, state or rules, or when you're suspic
 | --- | --- |
 | `solo` | No advisors; handoff says "solo by owner request" |
 | `use the Adversary` | The Adversary runs even if the lead would skip it |
+| `use the Designer` | The Designer runs even if the diff looks UI-light |
 | nothing | The lead picks from the diff; a trivial change takes none |
 
 ## Prerequisites

@@ -2,7 +2,7 @@
 
 `implement-spec-with-advisors` is [implement-spec](https://aihero.dev/skills-implement-spec) with one extra step. It builds the whole spec on one **integration branch** with an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) per ticket, then, once every ticket is merged, runs one concurrent advisory pass alongside the final [code-review](https://aihero.dev/skills-code-review). The pull request is marked ready, or the tickets closed, only after the fixes are merged.
 
-The advisory pass runs once on the integration branch, never per ticket, because the failures it hunts for are the ones no single ticket's tests cover. An **Adversary** looks for cross-ticket behaviour and spec acceptance examples that fail end to end. A **Coverage Advisor** maps each requirement and acceptance example to merged code and a test, and flags tickets closed while their requirement is unmet or untested. Both are read-only and start with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window).
+The advisory pass runs once on the integration branch, never per ticket, because the failures it hunts for are the ones no single ticket's tests cover. An **Adversary** looks for cross-ticket behaviour and spec acceptance examples that fail end to end. A **Coverage Advisor** maps each requirement and acceptance example to merged code and a test, and flags tickets closed while their requirement is unmet or untested. A **Designer** joins when the spec has a UI journey: it walks the journey end to end on the integration branch. All are read-only and start with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window).
 
 ## When to reach for it
 
@@ -15,6 +15,7 @@ Reach for it when tickets feed each other and you want the seams between them te
 | One ticket | None |
 | Tickets whose outputs feed each other | Adversary |
 | Numbered requirements or acceptance examples | Coverage Advisor |
+| A UI journey | Designer |
 | You say `solo` | None; handoff says "solo by owner request" |
 
 ## Prerequisites

@@ -31,3 +31,5 @@ Reply in exactly this shape:
 **Adversary.** Find the integration failures. Which behaviour spans tickets (one ticket's output feeding another) so that no single ticket's tests cover it? Which spec acceptance example fails when run end to end on the integration branch? Reproduce it in a disposable copy and quote the command and output.
 
 **Coverage Advisor.** Map each spec requirement and acceptance example to the merged code and a test that would fail without it. Flag any requirement with no covering test, and any ticket closed (or about to be) while its requirement is unmet or untested.
+
+**Designer.** Run the built UI from the integration branch in a disposable copy and walk the actual journey step by step, as a first-time user and as a returning one. Where does the user stall, lose work, hit an empty or error state nobody handled, or get no feedback? Judge the journey, not visual style. Quote the step and what you saw.

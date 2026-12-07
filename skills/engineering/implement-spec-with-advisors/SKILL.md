@@ -51,6 +51,7 @@ Run once, never per ticket, after every ticket is merged. Choose advisors from t
 | --- | --- | --- |
 | **Adversary** | Behaviour spans tickets (one ticket's output feeds another) | Which cross-ticket behaviour has no single ticket's tests covering it, and which spec acceptance example fails end to end? |
 | **Coverage Advisor** | The spec has numbered requirements or acceptance examples | Mapping each requirement and acceptance example to merged code and a test, which is unmet or untested, including tickets closed while their requirement is not met? |
+| **Designer** | The spec has a UI journey (screens, a form flow, an interactive CLI) | Walking the journey end to end on the integration branch, where does a user stall, lose work, or meet an undefined state? |
 
 Include each only when the spec has the matching surface. A one-ticket spec takes none. Honour explicit owner choices over this table: "solo" means none; "use the Adversary" means include it.
 

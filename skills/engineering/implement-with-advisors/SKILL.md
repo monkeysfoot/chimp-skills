@@ -28,6 +28,7 @@ Choose advisors from the committed diff:
 | --- | --- | --- |
 | **Adversary** | The work has edge cases, state or rules a counterexample could break | Which input or sequence breaks an acceptance criterion while the tests still pass? |
 | **Test Skeptic** | Tests were written | Would these tests still pass if the behaviour were wrong? |
+| **Designer** | The diff changes UI a user walks through (screens, a form flow, an interactive CLI) | Walking the journey in a running copy, where does a user stall, lose work, or meet an undefined state? |
 
 A trivial change (a typo, a rename, no new tests) takes no advisors. Honour explicit owner choices over this table: "solo" means none; "use the Adversary" means include it.
 

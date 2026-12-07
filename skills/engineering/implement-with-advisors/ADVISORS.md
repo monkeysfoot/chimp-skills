@@ -31,3 +31,5 @@ Reply in exactly this shape:
 **Adversary.** Find the counterexample. Which input, sequence of actions, repeated or concurrent use, or prior state breaks an acceptance criterion while every existing test still passes? Reproduce it in a disposable copy and quote the command and output.
 
 **Test Skeptic.** Would these tests still pass if the behaviour were wrong? Look for tests that assert internals instead of observable behaviour, mock the seam under test, or skip the failure and edge cases. Where the tests mock the module under test, say whether they would pass against a broken implementation, and name a mutation that would survive.
+
+**Designer.** Run the built UI in a disposable copy and walk the actual journey step by step, as a first-time user and as a returning one. Where does the user stall, lose work, hit an empty or error state nobody handled, or get no feedback? Judge the journey, not visual style. Quote the step and what you saw.
