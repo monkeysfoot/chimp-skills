@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement With Advisors"
+  short_description: "Build one piece of work, then one advisor pass before handoff"
+policy:
+  allow_implicit_invocation: false
