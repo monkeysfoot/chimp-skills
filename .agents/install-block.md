@@ -6,7 +6,7 @@ One install story, one wording. `README.md`, `.changeset/*`, and every page unde
 
 Lead with installs that update themselves. Fall back to skills.sh, labelled "manual updates", only for agents that have no such install. Call a route managed only if it updates without the user running a command. Put any one-time opt-in beside its install command. Never promise "instant".
 
-This fork (chimp-skills) is not in `claude-plugins-official`, so every route, Claude Code included, installs from this repo's own marketplace `chimp`; the fork is hosted at `monkeysfoot/chimp-skills`. Upstream's route for Claude Code was `claude-plugins-official`. Every other managed route installs from this repo's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`. Those routes reinstall only when the `version` in `plugin.json` changes. The Release workflow runs `npm run version`, which copies that field from `package.json`, so users get a release when the "chore: version skills" PR merges.
+This fork (chimp-skills) is not in `claude-plugins-official`, so every route, Claude Code included, installs from this repo's own marketplace `chimp`; the fork is hosted at `monkeysfoot/chimp-skills`. Upstream's route for Claude Code was `claude-plugins-official`. Every other managed route installs from this repo's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`. Those routes reinstall only when the `version` in `plugin.json` changes. The Release workflow runs `pnpm run version`, which copies that field from `package.json`, so users get a release when the "chore: version skills" PR merges.
 
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
@@ -15,7 +15,7 @@ This fork (chimp-skills) is not in `claude-plugins-official`, so every route, Cl
 | Copilot CLI   | `@chimp` marketplace        | Yes, after a one-time `autoUpdate: true`                         |
 | VS Code       | Chat: Install Plugin From Source | Yes, daily, by default                                           |
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
-| Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
+| Everyone else | skills.sh                        | No. Run `pnpm dlx skills update`, and re-run `add` for new skills     |
 
 Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
 
@@ -87,15 +87,15 @@ Re-run both commands to update.
 
 ## Every other agent, or editable files (skills.sh)
 
-`-a` preselects the agent. Each agent in the comment was run on 2026-10-07. Prefer skills.sh to an agent's own repo installer, such as `amp skill add` or `pi install git:…`, because those also pull in `misc/` and `in-progress/`. `npx skills update` skips skills added upstream since `add`, so the block tells users to re-run `add`.
+`-a` preselects the agent. Each agent in the comment was run on 2026-10-07. Prefer skills.sh to an agent's own repo installer, such as `amp skill add` or `pi install git:…`, because those also pull in `misc/` and `in-progress/`. `pnpm dlx skills update` skips skills added upstream since `add`, so the block tells users to re-run `add`.
 
 <canonical-block name="other-agents">
 
 ```bash
-npx skills@latest add monkeysfoot/chimp-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+pnpm dlx skills@latest add monkeysfoot/chimp-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
-When the installer asks which skills to take, include `setup-chimp-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+When the installer asks which skills to take, include `setup-chimp-skills`. To update, run `pnpm dlx skills@latest update`, and re-run `add` to pick up new skills.
 
 </canonical-block>
 
@@ -104,11 +104,11 @@ Use the single-skill form wherever one skill is named on its own. `docs/` pages 
 <canonical-block name="skills-sh-one-skill">
 
 ```bash
-npx skills@latest add monkeysfoot/chimp-skills --skill=<name>
+pnpm dlx skills@latest add monkeysfoot/chimp-skills --skill=<name>
 ```
 
 ```bash
-npx skills@latest update <name>
+pnpm dlx skills@latest update <name>
 ```
 
 </canonical-block>
