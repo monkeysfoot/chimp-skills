@@ -46,7 +46,7 @@ Held findings come to you together in one message, each with alternatives and a 
 `spec-with-advisors` starts from a brief and makes its own decisions where it can; pointed at a finished spec, it would re-decide things you already settled. This skill keeps the conversation as the authority and adds only the check.
 
 **Does it always run both advisors?**
-No. The Adversary joins when behaviour has rules or state a counterexample could break, and the Designer only for an actual UI journey. A simple, well-specified change may get none.
+No. The Adversary joins when behaviour has rules or state a counterexample could break, and the Designer only for an actual UI journey. Each joins whenever its trigger fires, however short the spec; only a change with no rules, state or journey (a rename, a config tweak) gets none, and the handoff says which trigger didn't fire.
 
 ## It's working if
 

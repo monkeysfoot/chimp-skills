@@ -31,7 +31,7 @@ Choose advisors from the draft:
 | **Adversary** | The behaviour has edge cases, state, or rules a counterexample could break | Which input, sequence or state makes two parts of the spec contradict, or leaves an outcome undefined? |
 | **Designer** | There is an actual UI journey (screens, an interactive CLI, a form flow) | Walking the journey step by step, where does a user stall, lose work, or meet an undefined state? |
 
-A simple, well-specified change takes no advisors. Honour explicit owner choices over this table: "solo" means none; "use the Designer" means include it.
+The table is the rule, not a suggestion: include every advisor whose row fires on the draft. A short or seemingly simple draft is never on its own a reason to skip one. Skip an advisor only when its row does not fire: a pure rename or config change with no rules, state or journey takes no Adversary, and a spec with no UI journey takes no Designer. Honour explicit owner choices over the table: "solo" means none; "use the Designer" means include it.
 
 Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). They all read the same draft file; do not edit it until every advisor has reported. If your host cannot run independent subagents, answer each chosen advisor's question yourself and say so in the handoff.
 
@@ -54,7 +54,7 @@ No rounds, ballots or vetoes. One targeted factual follow-up to an advisor is fi
 
 Publish the final spec to the project issue tracker. Apply the `ready-for-agent` triage label: no need for additional triage. Delete the temporary draft.
 
-Hand off in a few lines: where the spec was published, which advisors ran ("solo by owner request", "none needed", or "solo pass, no independent agents" otherwise), findings adopted and rejected with one line each, and any open question left in the spec.
+Hand off in a few lines: where the spec was published, which advisors ran ("solo by owner request" or "solo pass, no independent agents" where that applies), with the row condition that didn't fire for each advisor that didn't run, findings adopted and rejected with one line each, and any open question left in the spec.
 
 <spec-template>
 

@@ -16,7 +16,7 @@ Reach for it when the queue is long and you want one decision point instead of o
 /triage-with-advisors the five oldest unlabelled issues, apply
 ```
 
-`solo` skips advisors. `apply` pre-approves everything the lead may decide; owner decisions are still put to you.
+`solo` skips advisors. Otherwise the advisors run whenever their trigger fires, even on a single issue. `apply` pre-approves everything the lead may decide; owner decisions are still put to you.
 
 ## Prerequisites
 
