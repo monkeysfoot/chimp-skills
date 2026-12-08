@@ -10,7 +10,7 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
         │
         └── chimp-skills  (this fork)
               ├── renamed: "Matt" / "Matt Pocock" → "Chimp" throughout the skills
-              └── added:   spec-with-advisors, triage-with-advisors, implement-with-advisors, implement-spec-with-advisors
+              └── added:   spec-with-advisors, to-spec-with-advisors, triage-with-advisors, implement-with-advisors, implement-spec-with-advisors
 ```
 
 **The rename.** Every skill from the upstream plugin now uses the name *chimp* where it used *matt* or *Matt Pocock*:
@@ -268,6 +268,7 @@ Skills I use daily for code work.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-chimp-skills](./skills/engineering/setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
+- **[to-spec-with-advisors](./skills/engineering/to-spec-with-advisors/SKILL.md)**: `to-spec` plus one concurrent pass of read-only advisors (Adversary, Designer) on the draft before it is published. Findings are sorted against the conversation, and only gaps it never touched come back to you, in one message. New in this fork.
 - **[spec-with-advisors](./skills/engineering/spec-with-advisors/SKILL.md)**: Turn a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks you only about material choices, runs one concurrent pass of read-only advisors, then stops. New in this fork.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.

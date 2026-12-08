@@ -25,6 +25,7 @@
     "./skills/engineering/setup-chimp-skills",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
+    "./skills/engineering/to-spec-with-advisors",
     "./skills/engineering/spec-with-advisors",
     "./skills/engineering/to-tickets",
     "./skills/engineering/wayfinder",
