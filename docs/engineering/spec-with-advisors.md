@@ -8,7 +8,7 @@ Once the draft is coherent, the lead runs one **cooperative advisory pass**: rea
 
 You invoke this by typing `/spec-with-advisors`, and the agent won't reach for it on its own.
 
-Reach for it when you have a brief and want a spec an independent implementer can pick up in a fresh session, without sitting through a grilling. For a spec built from a conversation you already had, use [to-spec](https://aihero.dev/skills-to-spec). For an interview where you make every decision yourself, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs).
+Reach for it when you have a brief and want a spec an independent implementer can pick up in a fresh session, without sitting through a grilling. For a spec built from a conversation you already had, use [to-spec](https://aihero.dev/skills-to-spec), or [to-spec-with-advisors](https://aihero.dev/skills-to-spec-with-advisors) for the same advisor check on it. For an interview where you make every decision yourself, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs).
 
 ```txt
 /spec-with-advisors Port the `slugify` CLI from upstream v2.1.0 to a Rust binary in tools/slugify. Keep output byte-identical, except emit errors as JSON.

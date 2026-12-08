@@ -17,6 +17,8 @@ Reach for it when the build is too big for one agent [session](https://www.aiher
 | Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](https://aihero.dev/skills-to-tickets) |
 | A [wayfinder](https://aihero.dev/skills-wayfinder) map has cleared | `/to-spec #<map_issue>` |
 
+When the feature has rules, state or a UI journey worth attacking before anyone builds it, use [to-spec-with-advisors](https://aihero.dev/skills-to-spec-with-advisors) instead.
+
 ## Prerequisites
 
 `to-spec` publishes the spec as an issue, so [setup-chimp-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must first configure a tracker and the triage-label vocabulary for this repo. Either kind of tracker works: a real tracker like GitHub, or local markdown files under `.scratch/`, which work with no extra setup.
