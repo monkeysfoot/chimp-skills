@@ -125,7 +125,7 @@ gemini skills install https://github.com/monkeysfoot/chimp-skills.git --path ski
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add monkeysfoot/chimp-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+pnpm dlx skills@latest add monkeysfoot/chimp-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-chimp-skills`.
