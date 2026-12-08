@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.6.0
+
+### Minor Changes
+
+- [`7d513a1`](https://github.com/mattpocock/skills/commit/7d513a12a271a2e2566eb5cf3e0d37578fd56968) - New user-invoked skill `to-spec-with-advisors`, the companion of `to-spec`. It keeps the base flow (synthesise the conversation, agree seams, publish with `ready-for-agent`) and adds one concurrent pass of read-only advisors (Adversary, Designer) on the draft before publishing. The lead sorts findings against the conversation, and only gaps the conversation never touched go back to the owner, in one message.
+
 ## 1.5.0
 
 ### Minor Changes
