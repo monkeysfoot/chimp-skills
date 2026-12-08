@@ -4,25 +4,25 @@
 
 ### Patch Changes
 
-- [`55c1df8`](https://github.com/mattpocock/skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `spec-with-advisors` and `to-spec-with-advisors` no longer skip advisors because a draft looks simple. The advisor table is now binding: every advisor whose trigger fires runs, and the handoff names the unfired trigger for each advisor that didn't.
+- [`55c1df8`](https://github.com/monkeysfoot/chimp-skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `spec-with-advisors` and `to-spec-with-advisors` no longer skip advisors because a draft looks simple. The advisor table is now binding: every advisor whose trigger fires runs, and the handoff names the unfired trigger for each advisor that didn't.
 
-- [`55c1df8`](https://github.com/mattpocock/skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `triage-with-advisors` no longer skips its advisors on a single issue. The advisor table is now binding: every advisor whose trigger fires on any item runs, whatever the batch size, and the report names the unfired trigger for each advisor that didn't run.
+- [`55c1df8`](https://github.com/monkeysfoot/chimp-skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `triage-with-advisors` no longer skips its advisors on a single issue. The advisor table is now binding: every advisor whose trigger fires on any item runs, whatever the batch size, and the report names the unfired trigger for each advisor that didn't run.
 
 ## 1.6.0
 
 ### Minor Changes
 
-- [`7d513a1`](https://github.com/mattpocock/skills/commit/7d513a12a271a2e2566eb5cf3e0d37578fd56968) - New user-invoked skill `to-spec-with-advisors`, the companion of `to-spec`. It keeps the base flow (synthesise the conversation, agree seams, publish with `ready-for-agent`) and adds one concurrent pass of read-only advisors (Adversary, Designer) on the draft before publishing. The lead sorts findings against the conversation, and only gaps the conversation never touched go back to the owner, in one message.
+- [`7d513a1`](https://github.com/monkeysfoot/chimp-skills/commit/7d513a12a271a2e2566eb5cf3e0d37578fd56968) - New user-invoked skill `to-spec-with-advisors`, the companion of `to-spec`. It keeps the base flow (synthesise the conversation, agree seams, publish with `ready-for-agent`) and adds one concurrent pass of read-only advisors (Adversary, Designer) on the draft before publishing. The lead sorts findings against the conversation, and only gaps the conversation never touched go back to the owner, in one message.
 
 ## 1.5.0
 
 ### Minor Changes
 
-- [`61b2d7a`](https://github.com/mattpocock/skills/commit/61b2d7a976e73c24e2304d58cce0f5b82fc9d9b4) - New user-invoked skills `implement-with-advisors` and `implement-spec-with-advisors`, companions of `implement` and `implement-spec`. Each keeps its base flow and adds one concurrent pass of read-only advisors (Adversary, Test Skeptic and Designer for a single piece of work; Adversary, Coverage Advisor and Designer for a whole spec) alongside `code-review`, resolved by the lead before handoff.
+- [`61b2d7a`](https://github.com/monkeysfoot/chimp-skills/commit/61b2d7a976e73c24e2304d58cce0f5b82fc9d9b4) - New user-invoked skills `implement-with-advisors` and `implement-spec-with-advisors`, companions of `implement` and `implement-spec`. Each keeps its base flow and adds one concurrent pass of read-only advisors (Adversary, Test Skeptic and Designer for a single piece of work; Adversary, Coverage Advisor and Designer for a whole spec) alongside `code-review`, resolved by the lead before handoff.
 
-- [`dc0715c`](https://github.com/mattpocock/skills/commit/dc0715cae25b4f4dc6e6e1b213ad2b2a4eb42f51) - New user-invoked skill `spec-with-advisors`: turns a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks the owner only about material choices, runs one concurrent pass of read-only advisors (Adversary, Designer, Port Advisor) as the draft needs them, then stops.
+- [`dc0715c`](https://github.com/monkeysfoot/chimp-skills/commit/dc0715cae25b4f4dc6e6e1b213ad2b2a4eb42f51) - New user-invoked skill `spec-with-advisors`: turns a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks the owner only about material choices, runs one concurrent pass of read-only advisors (Adversary, Designer, Port Advisor) as the draft needs them, then stops.
 
-- [`0c21bdd`](https://github.com/mattpocock/skills/commit/0c21bdd05e1565adafa82f772bd767fc19db58e1) - New user-invoked skill `triage-with-advisors`, the companion of `spec-with-advisors`: triages a batch of incoming issues (and external PRs). A lead decides every delegated outcome, one concurrent pass of read-only advisors (Reproducer, Adversary, Precedent Advisor) checks the drafts, and the owner approves the whole batch once before anything reaches the tracker.
+- [`0c21bdd`](https://github.com/monkeysfoot/chimp-skills/commit/0c21bdd05e1565adafa82f772bd767fc19db58e1) - New user-invoked skill `triage-with-advisors`, the companion of `spec-with-advisors`: triages a batch of incoming issues (and external PRs). A lead decides every delegated outcome, one concurrent pass of read-only advisors (Reproducer, Adversary, Precedent Advisor) checks the drafts, and the owner approves the whole batch once before anything reaches the tracker.
 
 ### Patch Changes
 
@@ -54,13 +54,13 @@
 
 - [#1316](https://github.com/mattpocock/skills/pull/1316) [`4ae2317`](https://github.com/mattpocock/skills/commit/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d) Thanks [@mattpocock](https://github.com/mattpocock)! - Add `software-factory`, an in-progress user-invoked reference skill: a glossary for designing a software factory (tasks, runs, runners, triggers, and the services they plug into), example tasks grouped by the problem they solve, surveys of the products that fill each slot (ticket trackers, git hosts, runners, observability platforms), and the questions that finish a design. Call it alongside a grilling session.
 
-- [`ca6f8a1`](https://github.com/mattpocock/skills/commit/ca6f8a16d9c881435a7b167b5a6aa8ac28b7b0b5) - `spec-with-advisors` now flags a thin brief: when the problem, primary user or scope rests mainly on the lead's assumptions, the spec is marked `draft, thin brief` and the handoff opens with the three assumptions most worth checking.
+- [`ca6f8a1`](https://github.com/monkeysfoot/chimp-skills/commit/ca6f8a16d9c881435a7b167b5a6aa8ac28b7b0b5) - `spec-with-advisors` now flags a thin brief: when the problem, primary user or scope rests mainly on the lead's assumptions, the spec is marked `draft, thin brief` and the handoff opens with the three assumptions most worth checking.
 
 - [#1505](https://github.com/mattpocock/skills/pull/1505) [`255351f`](https://github.com/mattpocock/skills/commit/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777) Thanks [@mattpocock](https://github.com/mattpocock)! - `to-tickets` marks a ticket's Parent section as optional, so a ticket from a standalone spec or a conversation, with no parent issue, can leave it out ([#1501](https://github.com/mattpocock/skills/issues/1501)). Thanks to @t4sh.
 
 - [#1495](https://github.com/mattpocock/skills/pull/1495) [`9223538`](https://github.com/mattpocock/skills/commit/9223538ac5d57e33b35e5a5198168c59b12f7fa4) Thanks [@mattpocock](https://github.com/mattpocock)! - `to-tickets` now writes the parent issue's title before its reference in a ticket's Parent section, such as `Spec title [#1](https://github.com/mattpocock/skills/issues/1)`, so a ticket says what it belongs to without a click ([#1494](https://github.com/mattpocock/skills/issues/1494)). Thanks to @Haltarys.
 
-- [`61c58f2`](https://github.com/mattpocock/skills/commit/61c58f20478963136b1631f49bc1183f50b62e82) - `triage-with-advisors` now warns in the approval summary, and repeats in its final report, that `.out-of-scope/` changes stay uncommitted on a remote tracker, so a closing comment that links the file won't show the new entry until the owner commits and pushes it.
+- [`61c58f2`](https://github.com/monkeysfoot/chimp-skills/commit/61c58f20478963136b1631f49bc1183f50b62e82) - `triage-with-advisors` now warns in the approval summary, and repeats in its final report, that `.out-of-scope/` changes stay uncommitted on a remote tracker, so a closing comment that links the file won't show the new entry until the owner commits and pushes it.
 
 - [#1508](https://github.com/mattpocock/skills/pull/1508) [`9d775f4`](https://github.com/mattpocock/skills/commit/9d775f407fb793553675fbe2c12749c89263825d) Thanks [@mattpocock](https://github.com/mattpocock)! - `setup-chimp-skills`' GitHub frontier query now reads the map's sub-issues through the API, instead of `gh issue list`, which can't scope to a map and stops at 30 issues ([#1490](https://github.com/mattpocock/skills/issues/1490)). Thanks to @mfroembgen.
 
