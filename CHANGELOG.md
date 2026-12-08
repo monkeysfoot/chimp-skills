@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.6.1
+
+### Patch Changes
+
+- [`55c1df8`](https://github.com/mattpocock/skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `spec-with-advisors` and `to-spec-with-advisors` no longer skip advisors because a draft looks simple. The advisor table is now binding: every advisor whose trigger fires runs, and the handoff names the unfired trigger for each advisor that didn't.
+
+- [`55c1df8`](https://github.com/mattpocock/skills/commit/55c1df8d9138a6f5fd0f931bb3522bc63e9e76d0) - `triage-with-advisors` no longer skips its advisors on a single issue. The advisor table is now binding: every advisor whose trigger fires on any item runs, whatever the batch size, and the report names the unfired trigger for each advisor that didn't run.
+
 ## 1.6.0
 
 ### Minor Changes
