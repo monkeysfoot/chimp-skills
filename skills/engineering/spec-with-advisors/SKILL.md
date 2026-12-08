@@ -50,7 +50,7 @@ Choose advisors from the draft, not by interviewing the owner:
 | **Designer** | There is an actual UI journey (screens, an interactive CLI, a form flow) | Walking the journey step by step, where does a user stall, lose work, or meet an undefined state? |
 | **Port Advisor** | Kind is port | Where will the target observably differ from the pinned reference in ways the spec neither requires nor declares? |
 
-A simple, well-specified change takes no advisors. Honour explicit owner choices over this table: "solo" means none; "use the Designer" means include it.
+The table is the rule, not a suggestion: include every advisor whose row fires on the draft. A short or seemingly simple draft is never on its own a reason to skip one. Skip an advisor only when its row does not fire: a pure rename or config change with no rules, state or journey takes no Adversary or Designer, and a build or feature takes no Port Advisor. Honour explicit owner choices over the table: "solo" means none; "use the Designer" means include it.
 
 Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). They all read the same draft file; do not edit it until every advisor has reported. If your host cannot run independent subagents, do the pass solo: answer each chosen advisor's question yourself, and disclose that in the handoff.
 
@@ -60,7 +60,7 @@ For each finding, adopt, adapt or reject it. You own the final wording. Where tw
 
 **Thin-brief check.** Before handing off, compare the finished spec with the brief. If the problem, the primary user, or the scope rests mainly on your assumptions rather than owner requirements, or assumptions clearly outnumber owner requirements, the brief was thin: set the status to `draft, thin brief`, and open the handoff with "This spec rests mostly on my assumptions. Check these first:" followed by the three assumptions that would change the most, each with its alternative. If the brief was an idea rather than a brief, suggest `/grill-with-docs` before building. This is a label on the result, not a gate: still write the whole spec.
 
-Finalise the spec, then hand off in a few lines: the spec path, its kind, which advisors ran (or "solo pass, no independent agents" / "solo by owner request" / "none needed"), any open owner decision, and the suggested next step for a fresh session. Then stop.
+Finalise the spec, then hand off in a few lines: the spec path, its kind, which advisors ran (or "solo pass, no independent agents" / "solo by owner request"), with the row condition that didn't fire for each advisor that didn't run, any open owner decision, and the suggested next step for a fresh session. Then stop.
 
 ## Spec template
 

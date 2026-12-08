@@ -53,7 +53,7 @@ Choose advisors from the drafts:
 | **Adversary** | An item is drafted `ready-for-agent` or `ready-for-human` | Which input or case makes this brief's acceptance criteria pass while the issue is still unsolved, or leaves the agent guessing? |
 | **Precedent Advisor** | A draft closes, rejects, or dedupes an item, or none of the redundancy and rejection checks fired on a request that smells familiar | Is this already built, already filed, or already decided (`.out-of-scope/`, ADRs, glossary), and does the draft respect that? |
 
-A batch of clear-cut items may need no advisors. Honour explicit owner choices ("solo", "use the Reproducer").
+The table is the rule, not a suggestion: dispatch every advisor whose row fires on any item. Batch size is never a reason to skip one. A single item is a batch of one, and it gets the same pass a batch of twenty would. Skip an advisor only when its row fires on no item: for example, a batch whose only drafts are `needs-info` questions with no reproduction behind them takes no advisors. Honour explicit owner choices over the table: "solo" means none; "use the Reproducer" means include it.
 
 Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using [ADVISORS.md](./ADVISORS.md). Each advisor covers every item it applies to in one dispatch, so the pass is at most three agents however big the batch. Write the drafts to one file outside the repo (your scratch or temp directory) first, and don't change it until every advisor has reported. If your host cannot run independent subagents, answer each advisor's question yourself and disclose it.
 
@@ -75,7 +75,7 @@ List owner decisions last, each with your recommendation and the alternative's e
 
 Wait for the answer. "Yes" or "apply" applies everything as shown. The owner may approve part of the batch, overturn an item, or answer a decision; apply exactly what they approved. If the owner said "apply" in the invocation, the non-reserved items are pre-approved: apply them without waiting, and still put the owner decisions to them. With no owner able to answer (a headless or delegated run), apply only what was pre-approved, leave everything else as the report, and stop.
 
-Apply in tracker order: labels, comment, then close. Report what was applied, anything skipped and why, any uncommitted `.out-of-scope/` files to commit, which advisors ran (or "solo"), and stop.
+Apply in tracker order: labels, comment, then close. Report what was applied, anything skipped and why, any uncommitted `.out-of-scope/` files to commit, and which advisors ran ("solo by owner request" or "solo pass, no independent agents" where that applies). For each advisor that didn't run, name the row condition that didn't fire. Then stop.
 
 ## Needs-info template
 
