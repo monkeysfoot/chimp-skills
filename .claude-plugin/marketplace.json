@@ -8,6 +8,7 @@
     {
       "name": "chimp-skills",
       "source": "./",
+      "version": "1.6.1",
       "description": "Chimp agent skills for real engineering, forked from mattpocock/skills (grilling, spec/ticket flows, spec-with-advisors, TDD, code review, domain modelling and more).",
       "category": "engineering",
       "keywords": [
