@@ -1,7 +1,7 @@
 # Chimp Skills: Skills For Real Engineers
 
 > [!NOTE]
-> **This is a fork.** Chimp Skills is a fork of [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, taken at upstream revision [`1f8d61c`](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) (2026-12-03, plugin version 1.3.2). Every skill, idea and word of prose here started there; the credit is his. Released under the same [MIT license](./LICENSE), with the original copyright notice kept.
+> **This is a fork.** Chimp Skills is a fork of [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, taken at upstream revision [`1f8d61c`](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) (2026-12-03, plugin version 1.3.2), and last synced with upstream at [`665a2d0`](https://github.com/mattpocock/skills/commit/665a2d04a818b88e57e5f535f958794134857c25) (2026-12-14). Every skill, idea and word of prose here started there; the credit is his. Released under the same [MIT license](./LICENSE), with the original copyright notice kept.
 
 ## Lineage and what changed
 
