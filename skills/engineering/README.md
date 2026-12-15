@@ -20,6 +20,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[implement-with-advisors](./implement-with-advisors/SKILL.md)**: `implement` plus one cooperative read-only advisor pass (Adversary, Test Skeptic, Designer) alongside `/code-review`.
 - **[implement-spec-with-advisors](./implement-spec-with-advisors/SKILL.md)**: `implement-spec` plus one cooperative read-only advisor pass (Adversary, Coverage Advisor, Designer) on the integration branch.
+- **[prototype-with-advisors](./prototype-with-advisors/SKILL.md)**: `prototype` plus one cooperative read-only advisor pass before you see it (Creative and UX Designers for UI variants; UX Designer and Adversary for a logic demo).
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
