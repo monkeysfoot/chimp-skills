@@ -10,7 +10,8 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
         │
         └── chimp-skills  (this fork)
               ├── renamed: "Matt" / "Matt Pocock" → "Chimp" throughout the skills
-              └── added:   spec-with-advisors, to-spec-with-advisors, triage-with-advisors, implement-with-advisors, implement-spec-with-advisors
+              └── added:   spec-with-advisors, to-spec-with-advisors, triage-with-advisors, implement-with-advisors, implement-spec-with-advisors,
+                           prototype-with-advisors, repo-status, tickets
 ```
 
 **The rename.** Every skill from the upstream plugin now uses the name *chimp* where it used *matt* or *Matt Pocock*:
@@ -35,6 +36,12 @@ The rename is cosmetic. It deliberately leaves alone: [`LICENSE`](./LICENSE) (co
 
 ```txt
 /triage-with-advisors everything that needs attention
+```
+
+[`/prototype-with-advisors`](./skills/engineering/prototype-with-advisors/SKILL.md) runs upstream's `prototype`, then has two read-only designers critique it before you see it: a **Creative Designer** who checks the variants are genuinely different and adds the direction the set is missing, and a pragmatic **UX Designer** who does the real task in each one. Logic prototypes get the UX Designer and an Adversary instead. See its [CREDITS.md](./skills/engineering/prototype-with-advisors/CREDITS.md).
+
+```txt
+/prototype-with-advisors three layouts for the settings page
 ```
 
 To pull upstream changes: `git remote add upstream https://github.com/mattpocock/skills.git && git fetch upstream && git merge upstream/main`, then re-run the rename on whatever arrives.
@@ -283,6 +290,7 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[implement-with-advisors](./skills/engineering/implement-with-advisors/SKILL.md)**: `implement` plus one concurrent pass of read-only advisors (Adversary, Test Skeptic, Designer) on the committed diff, resolved with the `code-review` findings in one fix commit. New in this fork.
 - **[implement-spec-with-advisors](./skills/engineering/implement-spec-with-advisors/SKILL.md)**: `implement-spec` plus one concurrent pass of read-only advisors (Adversary, Coverage Advisor, Designer) on the finished integration branch, resolved with the `code-review` findings before the PR is marked ready. New in this fork.
+- **[prototype-with-advisors](./skills/engineering/prototype-with-advisors/SKILL.md)**: `prototype` plus one concurrent pass of read-only advisors before you see it: a Creative Designer and a UX Designer for UI variants, the UX Designer and an Adversary for a logic demo. New in this fork.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
