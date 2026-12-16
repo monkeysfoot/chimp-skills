@@ -40,6 +40,10 @@ Say `solo` for no advisors, or name one (`use the Creative Designer`) to include
 
 No. The UX Designer names a pick with a one-line reason, and the handoff labels it as advice. The choice stays yours, and the interesting answer is still often "the header from B with the sidebar from C".
 
+**Can it post the prototype for other people to open?**
+
+Yes, if you have a skill installed that posts prototypes. As in [prototype](https://aihero.dev/skills-prototype), it asks once, as the last thing in the handoff, after the advisor notes. Nothing is posted unless you say yes.
+
 **Can it add a variant I didn't ask for?**
 
 Yes, when the lead adopts the Creative Designer's missing direction. The cap of five variants still holds, so the weakest existing one is dropped to make room, and the handoff says which.
