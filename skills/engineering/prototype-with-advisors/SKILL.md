@@ -43,4 +43,6 @@ Finish with the "Hand it over" step of `prototype`: the URL and `?variant=` keys
 - findings adopted and rejected, one line each;
 - the UX Designer's pick and its one-line reason, labelled as advice. The choice stays the user's.
 
+If `prototype`'s offer to post applies, ask it last, after the advisor notes.
+
 When the user has picked, `prototype`'s capture step still applies: fold the winner into the real code and keep the prototype on a throwaway branch.
