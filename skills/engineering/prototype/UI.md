@@ -87,13 +87,15 @@ Behaviour:
 - Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, etc) so the variant is shareable and reload-stable.
 - Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
+- Hidden by default, shown only when the **prototype flag** is `1`: the environment variable `PROTOTYPE`, or for browser code the same name with the framework's public prefix (`VITE_PROTOTYPE`, `NEXT_PUBLIC_PROTOTYPE`, `PUBLIC_PROTOTYPE`). Set it inside the one command that runs the prototype (e.g. a `prototype` script: `VITE_PROTOTYPE=1 vite`), so the bar always shows there. Keep it out of `.env` files, which ordinary builds read too: a build without the flag has no bar, so a stray prototype merge can't ship it to users.
 
 Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
 
 ### 5. Hand it over
 
 Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+
+Finish with the offer to post, if the [SKILL](SKILL.md)'s rule on it applies.
 
 ### 6. Capture the answer and clean up
 
