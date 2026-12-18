@@ -4,6 +4,8 @@
 
 Every ticket is a **tracer bullet**: a narrow but complete path through every layer of the change (schema, API, UI, tests) that you can demo on its own as soon as it lands. This is what makes the skill different from the obvious way to split work, which is to cut one layer at a time and integrate at the end. It also sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your spec will pick the ticket up.
 
+Before you see the breakdown, one cooperative **advisor pass** checks it: read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) look at the same draft at the same time. The Adversary hunts tickets that cannot land green alone, false or missing blocking edges, and tickets too big for one context window. The Coverage Advisor, when the source is a spec or ticket file, finds requirements no ticket delivers and tickets that add scope. The Precedent Advisor finds tickets that duplicate an issue or contradict an ADR, `.out-of-scope/` or the glossary. Each returns at most three findings; the lead adopts, adapts or rejects each one. There is no voting and no second pass.
+
 ## When to reach for it
 
 You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
@@ -15,6 +17,8 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 | The whole change fits in one context window | [implement](https://aihero.dev/skills-implement), skip the tickets |
 | Nothing is decided yet | [grill-with-docs](https://aihero.dev/skills-grill-with-docs), then [to-spec](https://aihero.dev/skills-to-spec) |
 | A [wayfinder](https://aihero.dev/skills-wayfinder) map has cleared | [to-spec](https://aihero.dev/skills-to-spec) first, to collapse the map, then `/to-tickets` |
+
+The advisor pass runs by default. Add "no advisors", "skip advisors", "solo" or `--no-advisors` to skip it.
 
 Tickets that `to-tickets` produced are agent-ready by construction. Don't run [triage](https://aihero.dev/skills-triage) over them. Triage is for work that arrived from someone else.
 
@@ -28,7 +32,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-Two things happen before anything is published. `to-tickets` looks for prefactoring (the principle "make the change easy, then make the easy change") and orders that work first. Then it presents the breakdown as a numbered list and quizzes you on it: is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
+Two things happen before anything is published. `to-tickets` looks for prefactoring (the principle "make the change easy, then make the easy change") and orders that work first. Then it runs the advisor pass, and presents the breakdown as a numbered list, with each advisor finding and what the lead did with it, and quizzes you on it: is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
 
 ## Blocking edges
 
@@ -54,6 +58,15 @@ One shape breaks the tracer-bullet rule. A **wide refactor** is a single mechani
 Where even the batches can't stay green alone, they share an integration branch and all block a final integrate-and-verify ticket. CI only has to be green at that ticket.
 
 ## Common questions
+
+**Why didn't the Coverage Advisor run?**
+It needs a source with numbered requirements or headed sections to check against: a spec or a ticket file. When the plan lives only in the conversation, there is nothing to walk, so it skips, and the breakdown says so.
+
+**I asked for changes in the quiz. Why didn't the advisors run again?**
+The pass runs once per run, before you first see the breakdown. Your edits after that are your call, so they go straight in.
+
+**My host can't run subagents.**
+The lead answers each advisor's question itself and says the pass was solo.
 
 **It produced twelve tickets for a three-line change.**
 Over-decomposition is the most reported problem with this skill, and many users see it. The [model](https://www.aihero.dev/ai-coding-dictionary/model) defaults to atomic units and loses the grouping that would make them meaningful. The quiz step is where you fix this. Ask it to merge tickets, and it will. There is also a lower limit. If the whole change fits in one context window, you don't need this skill at all. Go straight to [implement](https://aihero.dev/skills-implement).
@@ -83,6 +96,7 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
+- The breakdown names which advisors ran, why any did not, and what happened to each finding.
 - The ticket at the top has no blockers and can be started immediately.
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
 - Each ticket reads like something a fresh session could finish without you in the room.

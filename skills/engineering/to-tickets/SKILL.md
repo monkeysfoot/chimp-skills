@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). One cooperative advisor pass checks the draft before you approve it. Say "no advisors" or pass `--no-advisors` to skip the pass.
 disable-model-invocation: true
 ---
 
@@ -39,9 +39,25 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+### 4. One cooperative advisor pass
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Run this once per run, before the user first sees the breakdown. Later iterations in step 5 do not re-run it. "no advisors", "skip advisors", "solo" or `--no-advisors` means skip it.
+
+Write the draft to one **drafts file** outside the repo (a scratch or temp directory). Per ticket it holds the title, the blocked-by edges, what it delivers, and draft acceptance criteria. When the Coverage Advisor runs, add the source or its path.
+
+| Advisor | Include when | Its question |
+| --- | --- | --- |
+| **Adversary** | Always | Which ticket cannot land green and demoable alone, has an undeclared or false blocking edge, or will not fit one fresh context window? Is any wide refactor not sequenced expand, migrate, contract? |
+| **Coverage Advisor** | The source is a spec or ticket file with numbered requirements or headed sections. A conversation-only source skips it. | Which requirement does no ticket deliver, and which ticket adds scope the source never asked for? |
+| **Precedent Advisor** | Always | Which ticket duplicates an open or closed issue, or contradicts `.out-of-scope/`, an ADR or `GLOSSARY.md`? |
+
+Include every advisor whose row fires. Dispatch them at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). The Precedent Advisor reads issues the way `docs/agents/issue-tracker.md` says, local-file trackers included. Leave the drafts file unchanged until every advisor has reported. If your host cannot run independent subagents, answer each chosen advisor's question yourself and disclose that the pass was solo.
+
+For each finding, adopt, adapt or reject it; you own the breakdown. A single targeted factual follow-up to an advisor is fine when its answer could change a ticket; no rounds, ballots or vetoes.
+
+### 5. Quiz the user
+
+Present the breakdown, with adopted findings already applied, as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
@@ -53,9 +69,11 @@ Ask the user:
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
-Iterate until the user approves the breakdown.
+After the list, add an **Advisor input** block: which advisors ran (or "solo pass, no independent agents" / "off by owner request"), the row condition that did not fire for each advisor that did not run (for a conversation-only source: "Coverage: no spec or ticket file as source"), and each finding with its disposition (adopted, adapted, rejected, and why).
 
-### 5. Publish the tickets to the configured tracker
+Iterate until the user approves the breakdown. Publish nothing before that approval.
+
+### 6. Publish the tickets to the configured tracker
 
 Publish the approved tickets. **How** depends on the tracker `/setup-chimp-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
