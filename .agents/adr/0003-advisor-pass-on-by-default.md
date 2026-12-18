@@ -4,4 +4,4 @@
 
 We chose quality by default over token and time cost. Paired skills doubled the surface to maintain and route in `ask-chimp`, and each change had to land twice. A per-repo config default was also rejected: one rule, overridable in the request, is easier to reason about. Removing the old names was a breaking (major) release.
 
-Later skills gained the same default pass directly, with no twin to fold and the same off switch: `to-tickets` (#11), `improve-codebase-architecture` (#12, before the HTML report) and `wayfinder` (#13, at initial charting only).
+Later skills gained the same default pass directly, with no twin to fold and the same off switch: `to-tickets` (#11), `improve-codebase-architecture` (#12, before the HTML report) and `wayfinder` (#13, at initial charting only). `diagnosing-bugs` (#14) also has the pass, but only when a trigger fires: see ADR 0004.
