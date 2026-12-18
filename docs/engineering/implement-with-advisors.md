@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed in v2.0.0 and folded into [implement](https://aihero.dev/skills-implement), which now runs the same advisor pass by default (say "no advisors" or pass `--no-advisors` to skip it). The page stays up for reference.
+
 ## What it does
 
 `implement-with-advisors` is [implement](https://aihero.dev/skills-implement) with one extra step: after the work is committed, read-only advisors try to break it before you get it back. It builds test-first with [tdd](https://aihero.dev/skills-tdd), runs the full suite once, and commits, then runs one concurrent advisory pass alongside [code-review](https://aihero.dev/skills-code-review).

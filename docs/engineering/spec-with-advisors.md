@@ -1,3 +1,5 @@
+> **Archived.** This skill was renamed to [spec](https://aihero.dev/skills-spec) in v2.0.0 and is no longer maintained under this name. The page stays up for reference.
+
 ## What it does
 
 `spec-with-advisors` takes a brief for a new build, a feature, or a port and leaves one build-ready `SPEC.md`, then stops. A single **lead** owns the draft and answers its own questions from your instructions, the repo, and any reference, so you are interrupted only when a choice would materially change the product or its compatibility and nothing on hand can settle it.

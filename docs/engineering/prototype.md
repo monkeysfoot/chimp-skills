@@ -4,9 +4,11 @@
 
 Throwaway is a constraint on how the code is *written*, not a promise to destroy it. No tests, no error handling beyond what makes it run, no abstractions, no persistence, because none of that helps you learn the one thing you're trying to learn. Two things survive. The answer goes into the real code, and the prototype goes onto a branch out of main as evidence for the answer.
 
+Before you see it, read-only designer advisors critique the running prototype by default, and the agent folds their findings in. They advise without deciding: you still pick the winner.
+
 ## When to reach for it
 
-Type `/prototype`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits.
+Type `/prototype`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits. The advisor pass runs either way, so an agent-fired prototype also spends its advisors. Add "no advisors", "skip advisors", "solo" or `--no-advisors` to skip it.
 
 Reach for it the moment you hit a question you can't settle by talking: a state machine whose edge cases you can't hold in your head, a screen you can't picture until you see three versions side by side. [Grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) sessions grow long on these questions. The agent rephrases, you guess, and the scope grows. Stop grilling, build the throwaway version, look at it, then answer in one line. If instead something already built is misbehaving and you want to know why, use [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs); prototyping explores what to build, not why the built thing is broken.
 
@@ -21,7 +23,19 @@ The question picks the branch, and the branches produce different artifacts:
 
 Both keep state in memory, start with no setup, and show you the full state after every step. The moment you find yourself hardening one (adding a test, wiring the real database, generalising for a case you might want later), you have stopped prototyping.
 
-When the agent hands the prototype over, it also looks for an installed skill that posts prototypes for other people to open. If you have one, it asks once whether to post, and nothing is posted unless you say yes. If you don't, the hand-over is just the file or the URL.
+When the agent hands the prototype over, it also looks for an installed skill that posts prototypes for other people to open. If you have one, it asks once whether to post, as the last thing in the hand-over after the advisor notes, and nothing is posted unless you say yes. If you don't, the hand-over is just the file or the URL.
+
+## Two designers, two temperaments
+
+After the prototype runs, the agent, acting as the **lead**, dispatches one cooperative advisor pass. The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), and they split by temperament, because a prototype fails in two different ways:
+
+| Advisor | Runs on | Looks for |
+| --- | --- | --- |
+| **Creative Designer** | UI prototypes | Fluent and bold. Are the variants genuinely different answers, or one idea restyled? Which bolder direction is the set missing? |
+| **UX Designer** | Both | Pragmatic. Doing the real task, where does a user stall, miss the primary action, or hit a state nobody designed? Names a pick, as advice. |
+| **Adversary** | Logic demos | Which button sequence drives the model into a state it should forbid? |
+
+The Creative Designer guards against _wallpaper_: three variants that differ only in colour. The UX Designer guards against the opposite, a striking variant nobody can use. Their findings often pull against each other, and the lead resolves them before handing over. Name one (`use the Creative Designer`) to include it where its row would not fire.
 
 ## The prototype is a primary source
 
@@ -32,6 +46,15 @@ You record the **answer** (the verdict plus the question it settled) somewhere p
 The **prototype** is the runnable evidence the answer came from, and you do not delete it. It doesn't belong in main either, because nobody maintains it and it goes stale fast. So you commit it to a throwaway `prototype/<name>` branch out of main, never merge it, and leave a [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) to that branch on the implementation issue. Main stays clean, and whoever picks the work up next can find and re-run the prototype.
 
 ## Common questions
+
+**Where did `prototype-with-advisors` go?**
+It was folded into `prototype`, and its advisor pass is now the default. Say "no advisors" or pass `--no-advisors` for a quick throwaway answer without the critique.
+
+**Do the advisors choose the winning variant?**
+No. The UX Designer names a pick with a one-line reason, and the hand-over labels it as advice. The choice stays yours.
+
+**Can it add a variant I didn't ask for?**
+Yes, when the lead adopts the Creative Designer's missing direction. The cap of five variants still holds, so the weakest existing one is dropped to make room, and the hand-over says which.
 
 **Wait, isn't the prototype supposed to be deleted?**
 Not any more. It used to be: build it, keep the answer, bin the code. The strongest objection to that was not about speed. It was *who picks up the work next [session](https://www.aihero.dev/ai-coding-dictionary/session), and what do they have to work from?* A prose summary of a prototype loses the thing that made it convincing. So the skill now treats the prototype as a [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source). It lands on a `prototype/<name>` branch out of main and the implementation issue points at it. What changed is where the code lives, not the discipline; it still never merges into main.
@@ -57,6 +80,7 @@ It can be, if you prototype questions you could have answered by talking, or let
 - Someone who doesn't read code can drive the logic demo. They open the file, press the buttons in a walkthrough tab, and describe what they see in their own words.
 - Someone says "wait, that shouldn't be possible" or "huh, I assumed X". That's a bug in the *idea*, which is what the prototype is for.
 - The UI variants disagree about layout and information hierarchy, not just colour and copy, and the feedback you get is "the header from B with the sidebar from C".
+- The hand-over names which advisors ran, what each changed, and the UX Designer's pick, and the obvious stalls are already gone when you flip through.
 - It is answered in one sitting. If you're still building it a day later, the question was too big; split it.
 - When it's over, main contains the decision and none of the prototype, and the implementation issue points at the branch that still holds it.
 

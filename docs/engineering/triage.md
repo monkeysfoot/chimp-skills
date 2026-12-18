@@ -1,14 +1,22 @@
 ## What it does
 
-`triage` works through the issues on your project's tracker. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
+`triage` works through a batch of issues on your project's tracker. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
 
 It is only for issues **you didn't create**. That means raw bug reports, incoming feature requests, or an external pull request that arrived unannounced: work that came into the tracker from outside, in whatever shape the reporter left it. [Tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) from [to-tickets](https://aihero.dev/skills-to-tickets) are already agent-ready, so if you run `triage` over them, you waste the work. The rule is simple: `/triage` is only for incoming issues, not for issues you created yourself.
 
-It also differs from labelling by hand because it recommends and then waits. It gives you its category and state call with reasoning, plus what it found in the codebase, and applies nothing until you tell it to.
+It works the whole batch before it asks you anything. A single **lead** decides every item it is allowed to decide, a read-only advisor pass checks the drafts, and then you approve the batch once. Nothing reaches the tracker before that approval, and you are interrupted once per batch, not once per issue.
 
 ## When to reach for it
 
-You invoke this by typing `/triage` and then describing what you want in plain language. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own. Examples: "Show me anything that needs my attention", "let's look at #42", "move #42 to ready-for-agent".
+You invoke this by typing `/triage` and then describing what you want in plain language. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+
+| You say | What happens |
+| --- | --- |
+| `/triage everything that needs attention` | Unlabelled, `needs-triage`, and `needs-info` items with reporter activity, oldest first, as one batch |
+| `/triage #41 #42 #57` | Those items as one batch; a single item is a batch of one |
+| `... no advisors`, `skip advisors`, `solo` or `--no-advisors` | The same batch flow without the advisor pass |
+| `... apply` | Everything the lead may decide is pre-approved; owner decisions are still put to you |
+| `move #42 to ready-for-agent` | A **quick state override**: it trusts you, skips the batch flow and the advisors, confirms the change, then acts |
 
 | What you have | Where to go |
 | --- | --- |
@@ -46,11 +54,11 @@ That is the whole vocabulary. The rule of exactly one state role per item keeps 
 | Rejected bug | Polite explanation, then close. |
 | Rejected enhancement | A file in `.out-of-scope/`, linked from the closing comment, then close. |
 
-`.out-of-scope/` holds one markdown file per rejected **concept**, not per issue. Each file is a short design document, not a database row. It says what was rejected, why, and lists every issue that asked for it. `triage` reads the whole directory before it evaluates anything. It matches by concept, not keyword, so "night theme" matches `dark-mode.md`. When it finds a match, it shows you the old decision and asks if you still agree with it, instead of arguing the request again from the start.
+`.out-of-scope/` holds one markdown file per rejected **concept**, not per issue. Each file is a short design document, not a database row. It says what was rejected, why, and lists every issue that asked for it. `triage` reads the whole directory before it evaluates anything. It matches by concept, not keyword, so "night theme" matches `dark-mode.md`. When it finds a match, it carries the old decision to you as an owner decision instead of arguing the request again from the start.
 
 ## Verify before you brief
 
-Before any [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), `triage` checks that the claim holds. For a bug, it reproduces it from the reporter's steps. For a PR, it checks out the branch and runs the relevant tests. Then it reports one of three results:
+Before it drafts an outcome, `triage` checks that the claim holds. For a bug, it reproduces it from the reporter's steps. For a PR, it checks that the diff does what it claims and runs the relevant tests. Reproductions run in a disposable copy, never your working tree. Then it reports one of three results:
 
 - Confirmed, with the code path.
 - Failed to reproduce.
@@ -60,6 +68,22 @@ In the same pass, it runs two more checks against the codebase. The **redundancy
 
 All of this work makes one artifact good: the **agent brief**. This is the structured comment that `triage` posts when an issue moves to `ready-for-agent`. After `triage` posts it, the brief is the contract and the original report is only context. Briefs are **durable** rather than precise, because an issue can sit in `ready-for-agent` for weeks while the code changes. So a brief names types, signatures and behavioural contracts, and never file paths or line numbers. A confirmed reproduction makes a much stronger brief than a guess.
 
+## Delegated versus reserved
+
+The lead decides categories, reproductions, agent briefs, reporter questions, duplicates, and closing as already implemented. Product direction stays with you: rejecting or accepting an enhancement, reconsidering something in `.out-of-scope/`, conflicting state labels, and a `ready-for-human` call that hinges on your judgement. Those come back as **owner decisions** at the end of the batch, each with a recommendation, worded so one "yes" accepts them all. Anything only the reporter knows becomes a `needs-info` question to the reporter, never a question to you.
+
+## One advisor pass before you approve
+
+Between the drafts and your approval, the lead runs one cooperative advisor pass. The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), and each covers every item it applies to, so the pass is at most three agents however big the batch.
+
+| Advisor | Joins when any item has | Checks |
+| --- | --- | --- |
+| **Reproducer** | A verdict resting on a reproduction | Starting only from the reporter's words, does the claim reproduce, and on what code path? |
+| **Adversary** | A `ready-for-agent` or `ready-for-human` draft | Which case makes the brief's acceptance criteria pass while the issue is still unsolved? |
+| **Precedent Advisor** | A close, rejection or dedupe, or a request that smells familiar | Is this already built, filed, or decided, and does the draft respect that? |
+
+Batch size is never a reason to skip one: a single item gets the same pass as twenty. The lead adopts, adapts or rejects each finding, with no rounds, ballots or vetoes.
+
 ## A PR is an issue with attached code
 
 If the tracker treats external pull requests as a request surface, they go through the same machine, with the same categories, states and transitions. The states apply to the diff. `ready-for-agent` means a brief is attached and an agent should take the next step on the code. `ready-for-human` means a person can merge it. A brief on a PR describes what is left to do to the existing diff, not how to build the thing from nothing.
@@ -67,6 +91,15 @@ If the tracker treats external pull requests as a request surface, they go throu
 Discovery shows only *external* PRs, because a collaborator's in-progress branch is not triage work. That filter applies only to discovery. If you name a PR explicitly, `triage` handles it, whoever wrote it.
 
 ## Common questions
+
+**Where did `triage-with-advisors` go, and why doesn't `triage` stop at every issue any more?**
+`triage-with-advisors` was folded into `triage`, and its flow became the default: batch first, one advisor pass, one approval. The old one-item-at-a-time walk with a wait after each recommendation is gone. To act on one issue straight away, use the quick state override ("move #42 to ready-for-agent"), and say "no advisors" or pass `--no-advisors` to skip the pass.
+
+**Does it fix the bugs it reproduces, or commit what it writes?**
+No. After approval it writes labels, the outcome comment, closes, and `.out-of-scope/` entries, and nothing else. It never commits or pushes. On a GitHub or GitLab tracker the approval summary warns you up front and the final report lists the `.out-of-scope/` files to commit, because a closing comment links a file whose new entry isn't on the default branch until you push it.
+
+**What happens in a headless run?**
+It drafts and reports the batch and applies nothing, unless you said `apply` when invoking it; then it applies the items the lead may decide and leaves owner decisions in the report.
 
 **I ran `/to-spec` and `/to-tickets`, and now those tickets are sitting there untriaged. Do I run `/triage` over them?**
 No. They are already agent-ready. `to-tickets` applies the `ready-for-agent` label when it publishes them, so an AFK runner picks them up without another pass. The user who hit this had run the spec flow and seen `needs-triage` on the output, and their AFK runner ignored everything. `triage` is the on-ramp for work that arrives from outside. The spec flow is the lane for work you start yourself. The two meet at `ready-for-agent`, not before.
@@ -90,7 +123,7 @@ The blocked case is accepted as real, but the name is undecided (`blocked` versu
 The verification step here is shallow on purpose. It answers "is this real, and roughly where does it live", and does not look for a root cause. If a bug does not reproduce from the reporter's steps in a few minutes, use `needs-info`, or use [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) if you want to investigate it now. Neither skill's text mentions the other yet. A user reported that gap, and it is still open.
 
 **Can I point it at my whole backlog and let it run?**
-You can ask, but watch what it reads. The "show what needs attention" pass is a cheap listing for *selection*. You pick one issue, and then `triage` gathers full [context](https://www.aihero.dev/ai-coding-dictionary/context) on that issue. If you run it across twenty issues at once, the agent can use that cheap listing as its only evidence without telling you. The listing returns issue bodies but not comments. One user hit exactly this. Three issues already had a comment that said "already fixed, recommend closing", and all three got new agent briefs instead. For a bulk pass, say explicitly that it must read the comments on each issue.
+Yes; that is now the normal shape. The skill reads each item's full thread (body, comments, labels, prior triage notes) once for the whole batch. Before it did, one user had three issues that already carried an "already fixed, recommend closing" comment, and all three got new agent briefs, because a cheap listing without comments was the only evidence. If a draft looks like it missed a comment, overturn that item at approval.
 
 **Does it work with Linear, or anything other than GitHub Issues?**
 Yes. The tracker is config, not a hard-coded assumption. People run it against Linear (through the `linear` CLI), GitLab, and plain markdown files under `.scratch/`. A common split is Linear for issues and planning, and GitHub for code and PRs. Skills that say "issue tracker" then map to Linear, and skills that say "PR" map to GitHub. The local-markdown tracker has an open template bug: the generated file can contain the acceptance criteria twice, once at the top level and once inside the agent brief ([#200](https://github.com/mattpocock/skills/issues/200)).
@@ -98,7 +131,9 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 ## It's working if
 
 - Every item it touches ends with exactly one category role and one state role, never zero, and never two conflicting states.
-- It gives you a recommendation with reasoning and stops. It does not relabel the issue and move on.
+- You're asked once per batch, and before you approve, `git status` and the tracker are unchanged.
+- Owner decisions are only product calls, never things the agent or the reporter could answer.
+- The report names which advisors ran, or which trigger didn't fire for each one that didn't.
 - It reproduced the bug, or checked out and ran the PR, before anything reached `ready-for-agent`.
 - The briefs it writes name types and behaviours, and contain no file paths and no line numbers.
 - When a request you rejected six months ago comes back, it tells you and quotes the old reason instead of triaging it again.
@@ -106,4 +141,4 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 
 ## Where it fits
 
-`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](https://aihero.dev/skills-implement) picks that up the same way it picks up a ticket from [to-tickets](https://aihero.dev/skills-to-tickets). When a request needs more detail before `triage` can brief it, `triage` runs [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-chimp](https://aihero.dev/skills-ask-matt) routes you.
+`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](https://aihero.dev/skills-implement) picks that up the same way it picks up a ticket from [to-tickets](https://aihero.dev/skills-to-tickets). It is the tracker-side companion of [spec](https://aihero.dev/skills-spec): the same lead and the same single advisor pass, but the deliverable lives on the tracker. When you're not sure which lane you are in, [ask-chimp](https://aihero.dev/skills-ask-matt) routes you.

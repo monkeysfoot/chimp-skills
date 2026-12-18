@@ -1,12 +1,12 @@
 ## What it does
 
-`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](https://aihero.dev/skills-code-review) over the result, and resolves the tickets.
+`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, then runs one read-only advisor pass alongside [code-review](https://aihero.dev/skills-code-review) over the result. Only after the adopted fixes are merged does it mark the PR ready or resolve the tickets.
 
 It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
 
 ## When to reach for it
 
-You invoke this by typing `/implement-spec`, and the agent won't reach for it on its own.
+You invoke this by typing `/implement-spec`, and the agent won't reach for it on its own. The advisor pass runs by default; add "no advisors", "skip advisors", "solo" or `--no-advisors` to skip it.
 
 | Your situation | Reach for |
 | --- | --- |
@@ -33,7 +33,29 @@ The tracker decides whether a pull request exists at all. If your tracker closes
 
 Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 
+## One advisor pass, on the integration branch
+
+Once every ticket is merged, the orchestrator, acting as the **lead**, picks advisors from the spec and dispatches them at once, each a read-only subagent started with a fresh context window. The pass runs once, never per ticket, because the failures it hunts for are the ones no single ticket's tests cover.
+
+| Spec shape | Advisor | Hunts for |
+| --- | --- | --- |
+| Tickets whose outputs feed each other | **Adversary** | Cross-ticket behaviour and acceptance examples that fail end to end |
+| Numbered requirements or acceptance examples | **Coverage Advisor** | Requirements with no merged code or test, and tickets closed while their requirement is unmet |
+| A UI journey | **Designer** | Where a user stalls, loses work or meets an undefined state, walking the journey on the integration branch |
+| One ticket, or you said `no advisors` / `--no-advisors` | None | |
+
+The leading idea is the _counterexample_: each advisor reports at most three concrete findings. The lead adopts, adapts or rejects each, and every adopted fix, together with the `code-review` fixes, goes through one fresh implementer subagent. No rounds, ballots or vetoes.
+
 ## Common questions
+
+**Where did `implement-spec-with-advisors` go?**
+
+It was folded into `implement-spec`, and its advisor pass is now the default. Say "no advisors" or pass `--no-advisors` for the old plain run.
+
+**Why one advisor pass and not one per ticket?**
+
+A per-ticket pass sees what that ticket's own tests already cover. The gaps live between tickets, so the pass waits for the integration branch.
+
 
 **How is this different from running `/implement` on each ticket myself?**
 
@@ -45,7 +67,7 @@ No, not any more. One user who liked the in-progress version had exactly this co
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
+Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once, alongside the advisors, and sends every adopted finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
 
 **Does it drive tdd like implement does?**
 
@@ -73,6 +95,8 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
+- Exactly one advisor pass runs, on the integration branch, and the handoff names which advisors ran with a line per finding adopted or rejected.
+- The PR leaves draft, or the tickets close, only after the fix merge.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
 
 ## Where it fits
@@ -83,4 +107,4 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 grill-with-docs → to-spec → to-tickets → implement-spec → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-chimp](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch alongside the advisors before closing out. [ask-chimp](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.

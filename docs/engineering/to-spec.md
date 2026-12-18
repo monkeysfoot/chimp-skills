@@ -1,12 +1,12 @@
 ## What it does
 
-`to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue.
+`to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue. Before it publishes, read-only advisors try to break the draft by default.
 
-It does not interview you. When you reach for it, the deciding is already done. So it synthesises what is known (from the thread, the codebase, your `GLOSSARY.md` and ADRs) and does not start a new round of questions. The spec records decisions you already made. It is not a place to make new ones.
+It does not interview you. When you reach for it, the deciding is already done. So it synthesises what is known (from the thread, the codebase, your `GLOSSARY.md` and ADRs) and does not start a new round of questions. The spec records decisions you already made. It is not a place to make new ones, so an advisor finding never overrides one of them either.
 
 ## When to reach for it
 
-You invoke this by typing `/to-spec`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+You invoke this by typing `/to-spec` (add "no advisors", "skip advisors", "solo" or `--no-advisors` to skip the advisor pass); the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
 
 Reach for it when the build is too big for one agent [session](https://www.aihero.dev/ai-coding-dictionary/session) and must be split across several. That is the whole trigger:
 
@@ -17,7 +17,7 @@ Reach for it when the build is too big for one agent [session](https://www.aiher
 | Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](https://aihero.dev/skills-to-tickets) |
 | A [wayfinder](https://aihero.dev/skills-wayfinder) map has cleared | `/to-spec #<map_issue>` |
 
-When the feature has rules, state or a UI journey worth attacking before anyone builds it, use [to-spec-with-advisors](https://aihero.dev/skills-to-spec-with-advisors) instead.
+If you have a written brief and don't want to be grilled, use [spec](https://aihero.dev/skills-spec) instead.
 
 ## Prerequisites
 
@@ -35,7 +35,36 @@ Before it writes anything, `to-spec` sketches the **seams** where the feature wi
 
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
+## One advisor pass, sorted against the conversation
+
+After the draft, the lead runs one cooperative advisor pass. The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh context window, and all read the same draft:
+
+| Advisor | Joins when | Asks |
+| --- | --- | --- |
+| **Adversary** | The behaviour has edge cases, state or rules | Which input, sequence or state makes two parts of the spec contradict, or leaves an outcome undefined? |
+| **Designer** | There is an actual UI journey | Walking the journey step by step, where does a user stall, lose work, or meet an undefined state? |
+
+The advisors see only the draft and the repo, never the conversation, so they sometimes "find" a gap you already closed. The lead, who holds the conversation, sorts every finding:
+
+| The conversation... | What happens |
+| --- | --- |
+| Already settles it, but the draft missed it | The spec's wording is fixed |
+| Decided otherwise | The finding is rejected |
+| Is silent, and the fix is wording or an ordinary engineering choice | The finding is adopted |
+| Is silent, and the fix changes what the product does | It's held for you |
+
+Held findings come to you together in one message, each with alternatives and a recommendation. Anything you decline to settle goes in the spec as an open question, never as a decision made on your behalf.
+
 ## Common questions
+
+**Where did `to-spec-with-advisors` go?**
+It was folded into `to-spec`, and its advisor pass is now the default. Say "no advisors" or pass `--no-advisors` for the old plain run.
+
+**Does it always run both advisors?**
+No. Each joins whenever its trigger fires, however short the spec. A change with no rules, state or journey (a rename, a config tweak) gets none, and the handoff says which trigger didn't fire.
+
+**Why not run `to-spec` and then `spec` on the result?**
+`spec` starts from a brief and makes its own decisions where it can; pointed at a finished spec, it would re-decide things you already settled. `to-spec` keeps the conversation as the authority and adds only the check.
 
 **Where did `/to-prd` go?**
 It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) are the steps that get there. If you change direction, delete the unfinished tickets and keep the spec.
@@ -70,6 +99,8 @@ A tracker issue may not return a very large spec in full, and there is no local 
 - It shows you the seams before it writes, and proposes as few as it can.
 - It uses your project's nouns, not generic product-management boilerplate.
 - You remember making every decision in it. It invented nothing to fill a section.
+- You're asked at most one extra question after the draft, and only about gaps the conversation never touched.
+- The handoff names the advisors that ran and gives a reason for each finding rejected.
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
 
 ## Where it fits

@@ -1,5 +1,0 @@
-interface:
-  display_name: "Prototype With Advisors"
-  short_description: "Prototype, then a Creative and UX designer critique before you see it"
-policy:
-  allow_implicit_invocation: false

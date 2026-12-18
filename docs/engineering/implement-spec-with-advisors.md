@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed in v2.0.0 and folded into [implement-spec](https://aihero.dev/skills-implement-spec), which now runs the same advisor pass by default (say "no advisors" or pass `--no-advisors` to skip it). The page stays up for reference.
+
 ## What it does
 
 `implement-spec-with-advisors` is [implement-spec](https://aihero.dev/skills-implement-spec) with one extra step. It builds the whole spec on one **integration branch** with an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) per ticket, then, once every ticket is merged, runs one concurrent advisory pass alongside the final [code-review](https://aihero.dev/skills-code-review). The pull request is marked ready, or the tickets closed, only after the fixes are merged.

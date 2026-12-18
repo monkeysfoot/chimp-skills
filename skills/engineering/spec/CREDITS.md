@@ -1,6 +1,6 @@
 # Credits
 
-`spec-with-advisors` is new in the chimp-skills fork. It adapts material from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), at revision [`1f8d61c`](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) (2026-12-03):
+`spec` (formerly `spec-with-advisors`) is new in the chimp-skills fork. It adapts material from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), at revision [`1f8d61c`](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) (2026-12-03):
 
 - **`grilling`**: the design tree and frontier, run here by the lead against its own questions instead of the user's.
 - **`to-spec`**: the spec's shape (problem, scope, out of scope, implementation and testing decisions), the "no file paths or code snippets" rule and its prototype-snippet exception, and the seam rule (highest seam, existing over new, ideally one), with the confirm-with-user step delegated to the lead.
