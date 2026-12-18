@@ -27,9 +27,9 @@ Where it is confusable with siblings:
 
 ## Prerequisites
 
-None to run it. If `GLOSSARY.md` or ADRs in `docs/adr/` exist, it reads them and uses your domain's own nouns. A candidate then reads as "deepen the Order intake module," not "refactor the FooBarHandler."
+None to run it. If `GLOSSARY.md` or ADRs (wherever your domain docs config keeps them) exist, it reads them and uses your domain's own nouns. A candidate then reads as "deepen the Order intake module," not "refactor the FooBarHandler."
 
-It writes in two places. The report goes to `<tmpdir>/architecture-review-<timestamp>.html`, outside the repo. During the grilling loop it adds or sharpens terms in `GLOSSARY.md`, and creates that file if it does not exist. It also offers to record a rejected candidate as an ADR, so a future run does not suggest it again.
+It writes in two places. The drafts go to `<tmpdir>/architecture-review-<timestamp>.md` and the report to `<tmpdir>/architecture-review-<timestamp>.html`, both outside the repo. During the grilling loop it adds or sharpens terms in `GLOSSARY.md`, and creates that file if it does not exist. It also offers to record a rejected candidate as an ADR, so a future run does not suggest it again.
 
 ## Depth, and the report that hunts for it
 
@@ -51,6 +51,19 @@ Each candidate is a card with the files involved, the friction, a plain-English 
 
 The report ends with a **Top recommendation**, the candidate it would do first. Then the skill stops and asks which candidate you want to explore. At that point you have decided nothing, and no code has changed.
 
+## One advisor pass before the report
+
+The candidates are drafted to a file first, with the **scope basis** recorded at the top: the direction you named, or the `git log` range walked and the hot spots it found. Then one cooperative pass of read-only advisor [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) checks them, each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window):
+
+| Advisor | Joins when | Checks |
+| --- | --- | --- |
+| **Skeptic** | Always | Re-runs the deletion test on each candidate. Which `Strong` badge is overstated, and which candidate has no real friction in the scope basis? |
+| **Precedent Advisor** | A candidate touches an area with ADRs or glossary terms | Does a candidate contradict an ADR without a warning callout, or name a seam against `GLOSSARY.md`? |
+
+The lead adopts, adapts or rejects each finding. A candidate that fails the Skeptic's deletion test is downgraded or dropped, and the Top recommendation is re-chosen afterwards, so it never names a dropped or `Speculative` candidate. The report ends with an **Advisor notes** section listing each finding and what happened to it, and the chat hand-back names which advisors ran and why any did not. If the host cannot run subagents, the lead answers the questions itself and says so.
+
+Say "no advisors" or pass `--no-advisors` to skip the pass. The report then has no Advisor notes, and the hand-back says "off by owner request".
+
 ## What happens after you pick one
 
 When you pick a candidate, a [grilling](https://aihero.dev/skills-grilling) session starts on it. It covers the constraints, what goes behind the seam, which tests survive, and what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-spec](https://aihero.dev/skills-to-spec), then [to-tickets](https://aihero.dev/skills-to-tickets), then [implement](https://aihero.dev/skills-implement).
@@ -67,7 +80,7 @@ The report loads Tailwind and Mermaid from CDNs, so it needs network access when
 
 **It gave me twelve candidates. Do I work through them in the same session or start a new one?**
 
-Use one candidate per session. If you work through several in one conversation, the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into `/to-spec`. Turn the rest into [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) that you can pick up separately later. Put the chosen improvement into a spec instead of going straight to implementation. People ask this often, and the skill itself documents no workflow for it.
+Use one candidate per session. If you work through several in one conversation, the context window fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into `/to-spec`. Turn the rest into [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) that you can pick up separately later. Put the chosen improvement into a spec instead of going straight to implementation. People ask this often, and the skill itself documents no workflow for it.
 
 **How should I prompt it?**
 
@@ -80,6 +93,10 @@ Partly. It works well on big existing codebases that lack consistent structure, 
 **How is this different from `/codebase-design`?**
 
 `/codebase-design` is a reference, not a session driver. It supplies the vocabulary (module, interface, depth, seam, adapter, leverage, locality), and this skill uses it. If you give a fresh agent `/codebase-design` as the task, it fails in a known way. It has no process of its own to follow, so the agent invents one, explores the code again, and runs for a very long time before it asks you anything. Run this skill, and let it use that one.
+
+**Why did a candidate get downgraded or vanish before I saw it?**
+
+The Skeptic re-ran the deletion test and showed the module only moves complexity, or found no real friction in the scope it scanned. The Advisor notes at the end of the report say which finding changed which card. If you want the unchecked list, run it with `--no-advisors`.
 
 **Will it ever tell me the codebase is fine?**
 
@@ -97,7 +114,8 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 
 - The candidates name your domain's concepts, not invented class names: "the Order intake module," not "the FooBarHandler."
 - The candidates are in files you edited recently, not in parts of the repo nobody touches.
-- No code changed during the run. The only new file is the HTML report in your temp directory.
+- No code changed during the run. The only new files are the drafts file and the HTML report, both in your temp directory.
+- The report ends with Advisor notes, and the hand-back names which advisors ran (or "off by owner request").
 - It stops after the report and asks which candidate you want. It does not continue on its own.
 - Each card explains the payoff as locality or leverage, and says which tests get simpler, not just "this is cleaner."
 - When you reject a candidate for a lasting reason, it offers to record an ADR, so the next run does not suggest it again.

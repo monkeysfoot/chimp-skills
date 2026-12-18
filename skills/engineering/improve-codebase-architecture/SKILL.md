@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scan a codebase for deepening opportunities, check them with one cooperative advisor pass, present them as a visual HTML report, then grill through whichever one you pick. Say "no advisors" or pass `--no-advisors` to skip the pass.
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
-- The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
+- The domain language in `GLOSSARY.md` gives names to good seams; ADRs (wherever this repo keeps them; its domain docs config, such as `docs/agents/domain.md`, says where) record decisions this command should not re-litigate.
 
 ## Process
 
@@ -34,9 +34,34 @@ Then spawn a sub-agent with a fresh context window to walk the codebase. Don't f
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 
-### 2. Present candidates as an HTML report
+### 2. Draft the candidates
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Write the candidates to one drafts file outside the repo: `<tmpdir>/architecture-review-<timestamp>.md`, resolving the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows). Open it with the **scope basis**: the user's named direction, or the `git log` range you walked and the hot-spot paths it surfaced. Then, per candidate: files, problem, solution, benefits, your deletion-test result, recommendation strength (`Strong`, `Worth exploring`, `Speculative`), and any ADR conflict. End with a draft Top recommendation.
+
+**Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
+
+**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
+
+### 3. One cooperative advisor pass
+
+Choose advisors from the drafts:
+
+| Advisor | Include when | Its question |
+| --- | --- | --- |
+| **Skeptic** | Always | Re-running the deletion test independently on each candidate, which `Strong` badge is overstated, and which candidate lacks real friction in the recorded scope basis? |
+| **Precedent Advisor** | Any candidate touches an area with ADRs or `GLOSSARY.md` terms | Which candidate contradicts an ADR without the card's warning callout, or names a seam in conflict with `GLOSSARY.md`? |
+
+Include every advisor whose row fires. Honour explicit owner choices over the table: "no advisors", "skip advisors", "solo" or `--no-advisors` means none: apply step 4's Top recommendation rule to the drafts, then go to step 5 and leave Advisor notes out of the report.
+
+Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). They all read the same drafts file; leave it unchanged until every advisor has reported. If your host cannot run independent subagents, do the pass solo: answer each chosen advisor's question yourself, and disclose that in the hand-back. One pass per run.
+
+### 4. Resolve
+
+For each finding, adopt, adapt or reject it; you own the result. No ballots, vetoes or rounds. A candidate the Skeptic shows fails the deletion test is downgraded or dropped. Then re-choose the Top recommendation from the surviving candidates: never a dropped or `Speculative` one. Record each finding and its disposition (adopted, adapted, rejected, with a one-line reason) for the report's **Advisor notes**.
+
+### 5. Present candidates as an HTML report
+
+Only now write the report: a self-contained HTML file beside the drafts, `<tmpdir>/architecture-review-<timestamp>.html`, so nothing lands in the repo. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
 
 The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
 
@@ -49,17 +74,13 @@ For each candidate, render a card with:
 - **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
 - **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
 
-End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
-
-**Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
-
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
+End the report with a **Top recommendation** section: which candidate you'd tackle first and why. When the advisor pass ran, follow it with a short **Advisor notes** section listing each finding and its disposition.
 
 See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
 
-Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
+Do NOT propose interfaces yet. After the file is written, hand back in a few lines: the report path, which advisors ran (or "solo pass, no independent agents") with the row condition that didn't fire for each advisor that didn't run, or just "off by owner request" when the owner turned the pass off, then ask: "Which of these would you like to explore?"
 
-### 3. Grilling loop
+### 6. Grilling loop
 
 Once the user picks a candidate, call the Skill tool twice, for "grilling" and "domain-modeling". Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 

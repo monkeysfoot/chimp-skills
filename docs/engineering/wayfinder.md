@@ -4,6 +4,8 @@
 
 It plans and does not build. Every ticket asks a question, and the answer is a decision, not a slice of a build. The map is finished when nothing is left to decide before someone builds the thing. This rule separates a wayfinder ticket from an ordinary implementation [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), and it is the rule agents break most often. When the map clears, wayfinder hands off and does not continue into code.
 
+When it charts a new map, it runs one **cooperative advisor pass** before filing anything. The destination, draft tickets, ordering edges and fog go into a drafts file, and read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) review it at the same time: an **Adversary** (always) looks for a missing decision, a ticket that is really execution, a ticket too big for one session, and a missing or false ordering edge; a **Scope Advisor** (when there are Out of scope or Not yet specified entries) looks for work in the wrong bucket. Each returns at most three findings, and the lead adopts, adapts or rejects each one. Sessions that work an existing map run no pass. Say "no advisors" or pass `--no-advisors` to skip it.
+
 ## When to reach for it
 
 You invoke this by typing `/wayfinder`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
@@ -47,7 +49,7 @@ Every ticket carries a `wayfinder:<type>` label. Each ticket is either **[HITL](
 | --- | --- | --- | --- |
 | `grilling` | HITL | The default. The question can be settled by talking it through. | [grilling](https://aihero.dev/skills-grilling) plus [domain-modeling](https://aihero.dev/skills-domain-modeling), in a fresh session |
 | `prototype` | HITL | "How should this look" or "how should this behave": a question talking cannot settle. | [prototype](https://aihero.dev/skills-prototype), with a link from the ticket to the built artifact |
-| `research` | AFK | A fact outside the working directory is blocking a decision. | A [research](https://aihero.dev/skills-research) [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent), started when you chart the map and run in parallel on a `research/<name>` branch |
+| `research` | AFK | A fact outside the working directory is blocking a decision. | A [research](https://aihero.dev/skills-research) subagent, started when you chart the map and run in parallel on a `research/<name>` branch |
 | `task` | Either | Nothing to decide, but manual work blocks a decision, such as provisioning access, signing up for a service, or moving data so you can see its shape. | The agent alone where it can, otherwise a precise checklist for the human |
 
 `task` is the only type that *does* rather than decides. It belongs on the map only because it unblocks a decision, never because it delivers part of the destination. This type goes wrong most often in practice. Agents read it as an implementation step and start to write product code inside the map.
@@ -55,6 +57,9 @@ Every ticket carries a `wayfinder:<type>` label. Each ticket is either **[HITL](
 Research is the only exception to *one ticket per session*.
 
 ## Common questions
+
+**Why do advisors only run when the map is charted?**
+Charting is where mistakes cost the most: a missing decision or a false blocking edge shapes every later session. Running a pass on every ticket resolution would make a long-lived map too heavy, so sessions that resume a map skip it. If your host cannot run subagents, the lead answers each advisor's question itself and says so in the hand-back.
 
 **How is this different from `/grill-with-docs`? Which should I start with?**
 Session count, not project size. `/grill-with-docs` is single-session planning; wayfinder is multi-session planning. If you can hold the whole thing in one conversation, grilling is cheaper and better, and wayfinder is slower and denser for that case. The community shorthand is that wayfinder only makes sense if the work does not fit into a single session. This is by far the most-asked wayfinder question. People keep asking it because the skill descriptions do not tell you where your own task sits on that line. You have to judge the session count yourself.
@@ -93,7 +98,8 @@ It is this skill. v1.1 renamed it to `wayfinder`, and you invoke it as `/wayfind
 - You can look at your tracker and see which tickets are takeable without opening the map, because native blocking shows the frontier.
 - A session resolves one ticket, posts the answer as a resolution comment, closes it, and adds one line to the map's *Decisions so far*. Then it stops.
 - **Not yet specified** shrinks over time. When fog graduates into a ticket, it leaves that section and does not appear in both places.
-- When the opening breadth-first grill finds no fog at all, the skill stops and tells you the effort is small enough to skip the map.
+- The charting hand-back names which advisors ran, and for any that did not, the condition that did not fire.
+- When the opening breadth-first grill finds no fog at all, the skill stops and tells you the effort is small enough to skip the map, with no advisor pass.
 - The session that finishes the map points you toward a spec, not a pull request.
 
 ## Where it fits

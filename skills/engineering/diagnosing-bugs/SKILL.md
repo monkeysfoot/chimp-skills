@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. A read-only Adversary checks the fix when it touches shared code or a rival hypothesis was never ruled out, unless the user says "no advisors" or passes `--no-advisors`.
 ---
 
 # Diagnosing Bugs
@@ -12,6 +12,8 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear me
 ## Redact
 
 This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
+
+The same rule covers the advisor brief and the drafts file in Phase 5.
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
 
@@ -127,6 +129,22 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
+### Advisor pass
+
+Once the fix (and the regression test, if any) exists, decide whether one cooperative, read-only Adversary checks it. The **trigger** fires on either condition:
+
+- **Shared code**: the fix changes a symbol with callers outside the bug's path. Search the callers of every changed symbol.
+- **Rival hypothesis**: a Phase 3 hypothesis other than the confirmed root cause was never ruled out, because it went untested or its test did not falsify it.
+
+If neither fires, skip the pass and carry the evidence into the hand-back: for each changed symbol, the caller search command and its caller count; the loop result that confirmed the root cause, and for each other Phase 3 hypothesis, the loop result that ruled it out. "no advisors", "skip advisors", "solo" or `--no-advisors` skips it too, as "off by owner request".
+
+If it fires:
+
+1. Write the draft to one file outside the repo (a scratch directory): the user's reported symptoms, the stated root cause, the fix diff, the regression test (or "no correct seam"), the Phase 1 loop command, and the Phase 3 hypotheses with their loop results. Redact it. Leave it unchanged until the Adversary reports.
+2. Make the disposable copy per [ADVISORS.md](./ADVISORS.md).
+3. Dispatch the Adversary as a subagent started with a fresh context window, using the brief in ADVISORS.md. If your host cannot run independent subagents, answer its question yourself, run the revert check in the copy, and disclose that in the hand-back.
+4. Adopt, adapt or reject each finding. You own the fix. No rounds, ballots or vetoes; at most one pass per run.
+
 ## Phase 6: Cleanup
 
 Required before declaring done:
@@ -134,5 +152,8 @@ Required before declaring done:
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
+- [ ] If the Adversary ran: its disposable copy and the drafts file removed (`git worktree remove --force`, then delete the scratch files)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+
+Then hand back: the root cause, the fix, the regression test (or the missing seam), and the advisor line: "Adversary ran" with any finding that changed the fix, "solo pass, no independent agents", "off by owner request", or "skipped" with the per-condition evidence above.
