@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. A read-only Adversary checks the fix when it touches shared code or a hypothesis went unfalsified, unless the user says "no advisors" or passes `--no-advisors`.
+description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. A read-only Adversary checks the fix when it touches shared code or a rival hypothesis was never ruled out, unless the user says "no advisors" or passes `--no-advisors`.
 ---
 
 # Diagnosing Bugs
@@ -134,9 +134,9 @@ If a correct seam exists:
 Once the fix (and the regression test, if any) exists, decide whether one cooperative, read-only Adversary checks it. The **trigger** fires on either condition:
 
 - **Shared code**: the fix changes a symbol with callers outside the bug's path. Search the callers of every changed symbol.
-- **Open hypothesis**: a Phase 3 hypothesis was never falsified by the loop.
+- **Rival hypothesis**: a Phase 3 hypothesis other than the confirmed root cause was never ruled out, because it went untested or its test did not falsify it.
 
-If neither fires, skip the pass and carry the evidence into the hand-back: for each changed symbol, the caller search command and its caller count; for each Phase 3 hypothesis, the loop result that falsified it. "no advisors", "skip advisors", "solo" or `--no-advisors` skips it too, as "off by owner request".
+If neither fires, skip the pass and carry the evidence into the hand-back: for each changed symbol, the caller search command and its caller count; the loop result that confirmed the root cause, and for each other Phase 3 hypothesis, the loop result that ruled it out. "no advisors", "skip advisors", "solo" or `--no-advisors` skips it too, as "off by owner request".
 
 If it fires:
 
@@ -152,7 +152,7 @@ Required before declaring done:
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
-- [ ] The Adversary's disposable copy and the drafts file removed (`git worktree remove --force`, then delete the scratch files)
+- [ ] If the Adversary ran: its disposable copy and the drafts file removed (`git worktree remove --force`, then delete the scratch files)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
 

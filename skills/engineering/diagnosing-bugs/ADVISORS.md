@@ -31,11 +31,15 @@ Reply in exactly this shape:
 The lead makes it before dispatch, so it holds the working-tree regression test but not the fix:
 
 ```
+git add -N <new untracked test or loop files>
 git worktree add --detach <scratch dir>/adversary HEAD
-git diff HEAD -- <test files> | git -C <scratch dir>/adversary apply
+git diff HEAD -- <test files> <loop files> | git -C <scratch dir>/adversary apply
+git reset -q -- <the files you added with -N>
 ```
 
-With no correct seam there is no test diff: the copy is HEAD alone, and the Adversary runs the Phase 1 loop command there. If the bug lives in uncommitted work that the fix sits on top of, apply that diff minus the fix instead of starting from bare HEAD. Phase 6 removes it with `git worktree remove --force <scratch dir>/adversary`.
+`git add -N` makes untracked files show up in `git diff HEAD`, so a regression test in a new file, and an uncommitted Phase 1 harness, reach the copy. Check the copy holds the test and the loop before dispatch.
+
+With no correct seam there is no test diff: the copy is HEAD alone, and the Adversary runs the Phase 1 loop command there. If the bug lives in uncommitted work that the fix sits on top of, diff the whole working tree (`git diff HEAD`, after the same `git add -N`), apply it to the copy, then reverse-apply only the fix there (`git -C <scratch dir>/adversary apply -R <fix.patch>`, where `fix.patch` is the diff of the fixed files saved before dispatch). Phase 6 removes it with `git worktree remove --force <scratch dir>/adversary`.
 
 ## Questions
 

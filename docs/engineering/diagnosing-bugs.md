@@ -59,14 +59,14 @@ Phase 5 has one exception. The agent writes the regression test before the fix, 
 
 ## The advisor pass on the fix
 
-Phases 1 to 4 have the feedback loop as their check. The fix, its regression test and the root-cause claim have none, so Phase 5 may add one cooperative, read-only Adversary. It is gated on a trigger rather than always on, because the skill is model-invoked and often fires on small bugs ([ADR 0004](../../.agents/adr/0004-diagnosing-bugs-gates-its-advisor-pass.md)). The trigger fires when either:
+Phases 1 to 4 have the feedback loop as their check. The fix, its regression test and the root-cause claim have none, so Phase 5 may add one cooperative, read-only Adversary. It is gated on a trigger rather than always on, because the skill is model-invoked and often fires on small bugs ([ADR 0004](https://github.com/monkeysfoot/chimp-skills/blob/main/.agents/adr/0004-diagnosing-bugs-gates-its-advisor-pass.md)). The trigger fires when either:
 
 - the fix changes a symbol with callers outside the bug's path, or
-- a Phase 3 hypothesis was never falsified by the loop.
+- a Phase 3 hypothesis other than the confirmed root cause was never ruled out.
 
-When it fires, the agent writes a redacted drafts file outside the repo, makes a disposable worktree that holds the regression test but not the fix, and dispatches the Adversary as a fresh-context subagent. The Adversary runs code only in that copy, and reports the command and its output. With no correct seam, it reruns the Phase 1 loop command there instead. The agent adopts, adapts or rejects each finding; there is one pass, no rounds. Phase 6 removes the copy and the drafts file. If your harness has no subagents, the agent answers the Adversary's question itself and says so.
+When it fires, the agent writes a redacted drafts file outside the repo, makes a disposable worktree that holds the regression test but not the fix, and dispatches the Adversary as a fresh-context [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent). The Adversary runs code only in that copy, and reports the command and its output. With no correct seam, it reruns the Phase 1 loop command there instead. The agent adopts, adapts or rejects each finding; there is one pass, no rounds. Phase 6 removes the copy and the drafts file. If your harness has no subagents, the agent answers the Adversary's question itself and says so.
 
-When it does not fire, the hand-back shows why: the caller search command and its count for each changed symbol, and the loop result that falsified each hypothesis. Say "no advisors" or pass `--no-advisors` to turn the pass off.
+When it does not fire, the hand-back shows why: the caller search command and its count for each changed symbol, the loop result that confirmed the root cause, and the one that ruled out each rival hypothesis. Say "no advisors" or pass `--no-advisors` to turn the pass off.
 
 ## Common questions
 
@@ -99,7 +99,7 @@ v1.0.0 renamed it to `/diagnosing-bugs`. The old name no longer exists. Anything
 - It shows you a ranked list of 3–5 hypotheses, each with a prediction you could falsify, before it tests any of them.
 - Every debug log it adds carries a tag like `[DEBUG-a4f2]`, and a grep for that tag comes back empty when it declares done.
 - The commit or PR message names which hypothesis was right.
-- On a fix to shared code, or with a hypothesis left standing, it reports what the Adversary found, including a red run with the fix reverted. Otherwise it shows the caller counts and falsifying loop results that justified skipping.
+- On a fix to shared code, or with a rival hypothesis left standing, it reports what the Adversary found, including a red run with the fix reverted. Otherwise it shows the caller counts and the loop results that justified skipping.
 - When it cannot lock the bug down with a test, it says so instead of writing a shallow one.
 
 ## Where it fits

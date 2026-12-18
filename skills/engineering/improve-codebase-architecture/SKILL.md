@@ -11,7 +11,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
-- The domain language in `GLOSSARY.md` gives names to good seams; ADRs (wherever this repo's domain docs config keeps them, e.g. `docs/agents/domain.md`) record decisions this command should not re-litigate.
+- The domain language in `GLOSSARY.md` gives names to good seams; ADRs (wherever this repo keeps them; its domain docs config, such as `docs/agents/domain.md`, says where) record decisions this command should not re-litigate.
 
 ## Process
 
@@ -42,7 +42,7 @@ Write the candidates to one drafts file outside the repo: `<tmpdir>/architecture
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
-### 3. One cooperative advisory pass
+### 3. One cooperative advisor pass
 
 Choose advisors from the drafts:
 
@@ -51,7 +51,7 @@ Choose advisors from the drafts:
 | **Skeptic** | Always | Re-running the deletion test independently on each candidate, which `Strong` badge is overstated, and which candidate lacks real friction in the recorded scope basis? |
 | **Precedent Advisor** | Any candidate touches an area with ADRs or `GLOSSARY.md` terms | Which candidate contradicts an ADR without the card's warning callout, or names a seam in conflict with `GLOSSARY.md`? |
 
-Include every advisor whose row fires. Honour explicit owner choices over the table: "no advisors", "skip advisors", "solo" or `--no-advisors` means none; skip to step 5 and leave Advisor notes out of the report.
+Include every advisor whose row fires. Honour explicit owner choices over the table: "no advisors", "skip advisors", "solo" or `--no-advisors` means none: apply step 4's Top recommendation rule to the drafts, then go to step 5 and leave Advisor notes out of the report.
 
 Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). They all read the same drafts file; leave it unchanged until every advisor has reported. If your host cannot run independent subagents, do the pass solo: answer each chosen advisor's question yourself, and disclose that in the hand-back. One pass per run.
 
@@ -78,7 +78,7 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
 
-Do NOT propose interfaces yet. After the file is written, hand back in a few lines: the report path, which advisors ran (or "solo pass, no independent agents" / "off by owner request") with the row condition that didn't fire for each advisor that didn't run, then ask: "Which of these would you like to explore?"
+Do NOT propose interfaces yet. After the file is written, hand back in a few lines: the report path, which advisors ran (or "solo pass, no independent agents") with the row condition that didn't fire for each advisor that didn't run, or just "off by owner request" when the owner turned the pass off, then ask: "Which of these would you like to explore?"
 
 ### 6. Grilling loop
 

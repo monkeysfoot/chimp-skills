@@ -127,7 +127,7 @@ Write the drafts to one file outside the repo (the session scratch or temp direc
 | **Adversary** | Always at charting | Which decision needed for the destination is missing, which ticket is execution rather than a decision, which is too big for one session, and which ordering edge is missing or false? |
 | **Scope Advisor** | The drafts have Out of scope or Not yet specified entries | What sits in the wrong bucket: out-of-scope work the destination needs, or fog that could already be ticketed? |
 
-Include every advisor whose row fires. "No advisors", "skip advisors", "solo" or `--no-advisors` means none.
+Include every advisor whose row fires. "no advisors", "skip advisors", "solo" or `--no-advisors` means none.
 
 Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). Leave the drafts file unchanged until every advisor has reported. If your host cannot run independent subagents, answer each chosen advisor's question yourself, and disclose that in the hand-back.
 
