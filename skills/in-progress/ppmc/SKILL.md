@@ -44,6 +44,10 @@ Then `gh pr merge <pr> --merge`. Branch deletion happens in cleanup, where it ca
 
 Cleanup is done when the local branch, the remote branch and any worktree are gone and `main` matches `origin/main`. Report the PR URL and the merge commit.
 
+## 7. Repo status
+
+Call the Skill tool with "repo-status" and show its summary as the last thing the user sees.
+
 ## Blockers
 
 Stop at the first blocker, leave the branch and PR exactly as they are, and report what blocked it:
