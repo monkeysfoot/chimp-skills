@@ -8,8 +8,8 @@ Run the end-of-work routine in order. Each step completes before the next starts
 ## 1. Preconditions
 
 - `git status --porcelain` must be empty. With any staged, unstaged or untracked change, tell the user the tree is dirty and end here.
+- Run `git fetch origin` then `git rev-list --count origin/main..HEAD`. At zero, report "nothing to ship" and end here, before creating any branch.
 - On `main`: create a branch named after the change (from the commits ahead of `origin/main`), check it out, and continue.
-- Run `git fetch origin` then `git rev-list --count origin/main..HEAD`. At zero, report "nothing to ship" and end here.
 
 ## 2. Push
 
@@ -21,18 +21,26 @@ Look for an open PR for the branch (`gh pr list --head <branch> --state open`). 
 
 ## 4. Wait for CI
 
-`gh pr checks <pr> --watch --fail-fast` under a 30 minute timeout. With no checks configured, continue. CI is done when every check has passed.
+Run `timeout 1800 gh pr checks <pr> --watch --fail-fast` (30 minutes), in the background or with a tool timeout longer than 30 minutes so the harness does not cut it short.
+
+- Exit 0: every check passed. Continue.
+- "no checks reported" in the output: the repo has no CI. Continue.
+- Exit 124: the timeout ran out. That is a blocker.
+- Any other non-zero exit: a check failed. That is a blocker.
 
 ## 5. Merge
 
-`gh pr merge <pr> --merge --delete-branch`.
+Run `gh pr view <pr> --json mergeable,mergeStateStatus`. `mergeable` of `CONFLICTING` is the conflict blocker. `UNKNOWN` means GitHub is still computing: wait a few seconds and ask again.
+
+Then `gh pr merge <pr> --merge`. Branch deletion happens in cleanup, where it can be checked.
 
 ## 6. Clean up
 
-1. If the work was in a worktree, move to the main checkout and `git worktree remove <path>`.
-2. `git checkout main && git pull`.
-3. `git branch -d <branch>`.
-4. `git fetch --prune`.
+1. If the work was in a worktree, `cd` to the main checkout first, then `git worktree remove <path>`.
+2. `git push origin --delete <branch>` (if GitHub already deleted it, the "remote ref does not exist" error is fine).
+3. `git checkout main && git pull`.
+4. `git branch -d <branch>`.
+5. `git fetch --prune`.
 
 Cleanup is done when the local branch, the remote branch and any worktree are gone and `main` matches `origin/main`. Report the PR URL and the merge commit.
 
@@ -41,7 +49,7 @@ Cleanup is done when the local branch, the remote branch and any worktree are go
 Stop at the first blocker, leave the branch and PR exactly as they are, and report what blocked it:
 
 - a CI check fails
-- CI passes the 30 minute timeout
+- CI runs past the timeout in step 4
 - the PR conflicts with `main`
 - branch protection blocks the merge (a required review, for example)
 
