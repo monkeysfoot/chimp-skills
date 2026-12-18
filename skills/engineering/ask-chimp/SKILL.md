@@ -47,7 +47,7 @@ The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-diction
 
 A starting situation that generates work, then merges onto the main flow.
 
-- **Bugs and requests piling up** → **`/triage`**. It triages a batch: the agent decides each item itself, one pass of read-only advisors (Reproducer, Adversary, Precedent Advisor) checks the drafts, and you approve the whole batch once. It produces agent-ready issues, which **`/implement`** later picks up. "Move #42 to ready-for-agent" still applies a role directly.
+- **Bugs and requests piling up** → **`/triage`**. Name one item ("let's look at #42") and it **walks** it with you: it recommends a category and state, waits for your direction, grills if the item is under-specified, and stops again for approval. Name several, a filter, or "what needs attention" and it runs a **batch**: the agent decides each item itself and you approve the whole batch once. Both modes run one pass of read-only advisors (Reproducer, Adversary, Precedent Advisor) on the drafts before approval. It produces agent-ready issues, which **`/implement`** later picks up. "Move #42 to ready-for-agent" still applies a role directly.
 
   Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
 

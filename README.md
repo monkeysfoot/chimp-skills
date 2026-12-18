@@ -34,7 +34,7 @@ The rename is cosmetic. It deliberately leaves alone: [`LICENSE`](./LICENSE) (co
 /spec Add CSV export to the reports page. Admins only. --no-advisors
 ```
 
-[`/triage`](./skills/engineering/triage/SKILL.md) is reworked as its companion for the issue tracker: it triages a batch of incoming issues, has read-only advisors check the drafted outcomes, and asks you to approve the batch once before it applies labels, comments and closes. It adapts upstream's `triage`; see its [CREDITS.md](./skills/engineering/triage/CREDITS.md).
+[`/triage`](./skills/engineering/triage/SKILL.md) is reworked as its companion for the issue tracker: it walks one incoming issue with you, or triages a batch of them, has read-only advisors check the drafted outcomes, and asks for your approval before it applies labels, comments and closes. It adapts upstream's `triage`; see its [CREDITS.md](./skills/engineering/triage/CREDITS.md).
 
 ```txt
 /triage everything that needs attention
@@ -280,7 +280,7 @@ Skills I use daily for code work.
 
 - **[ask-chimp](./skills/engineering/ask-chimp/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
-- **[triage](./skills/engineering/triage/SKILL.md)**: Triage a batch of incoming issues in one go. A lead decides each outcome, one concurrent pass of read-only advisors checks the drafts, and you approve the batch once before anything reaches the tracker. Reworked in this fork.
+- **[triage](./skills/engineering/triage/SKILL.md)**: Triage incoming issues in two modes: Walk one item interactively, or Batch several with one approval. Either way one concurrent pass of read-only advisors checks the drafts before anything reaches the tracker. Reworked in this fork.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-chimp-skills](./skills/engineering/setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview: one concurrent pass of read-only advisors (Adversary, Designer) checks the draft, and only gaps the conversation never touched come back to you, in one message.

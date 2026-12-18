@@ -1,10 +1,17 @@
 ## What it does
 
-`triage` works through a batch of issues on your project's tracker. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
+`triage` works through issues on your project's tracker, one at a time or as a batch. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
 
 It is only for issues **you didn't create**. That means raw bug reports, incoming feature requests, or an external pull request that arrived unannounced: work that came into the tracker from outside, in whatever shape the reporter left it. [Tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) from [to-tickets](https://aihero.dev/skills-to-tickets) are already agent-ready, so if you run `triage` over them, you waste the work. The rule is simple: `/triage` is only for incoming issues, not for issues you created yourself.
 
-It works the whole batch before it asks you anything. A single **lead** decides every item it is allowed to decide, a read-only advisor pass checks the drafts, and then you approve the batch once. Nothing reaches the tracker before that approval, and you are interrupted once per batch, not once per issue.
+It has two modes, picked from how you ask:
+
+| Mode | You name | How it runs |
+| --- | --- | --- |
+| **Walk** | Exactly one item | Interactive (but "move #42 to ..." is the quick override below). It gathers context, checks and verifies, then stops to recommend a category and state. You direct it, it grills you if the item is under-specified, drafts the outcome, runs one advisor pass, and stops again for your approval. |
+| **Batch** | Several items, a filter (even one that matches a single item), or "what needs attention" | A single **lead** decides every item it is allowed to decide, one read-only advisor pass checks the drafts, and you approve the batch once. You are interrupted once per batch, not once per issue. |
+
+Nothing reaches the tracker before your approval in either mode.
 
 ## When to reach for it
 
@@ -13,10 +20,12 @@ You invoke this by typing `/triage` and then describing what you want in plain l
 | You say | What happens |
 | --- | --- |
 | `/triage everything that needs attention` | Unlabelled, `needs-triage`, and `needs-info` items with reporter activity, oldest first, as one batch |
-| `/triage #41 #42 #57` | Those items as one batch; a single item is a batch of one |
-| `... no advisors`, `skip advisors`, `solo` or `--no-advisors` | The same batch flow without the advisor pass |
+| `/triage #41 #42 #57` | Those items as one batch |
+| `/triage #42` or `let's look at #42` | A Walk through that one item, with two stops: recommend, then approve |
+| `batch #42` | One item through the Batch flow, with no stop until approval |
+| `... no advisors`, `skip advisors`, `solo` or `--no-advisors` | The same mode without the advisor pass |
 | `... apply` | Everything the lead may decide is pre-approved; owner decisions are still put to you |
-| `move #42 to ready-for-agent` | A **quick state override**: it trusts you, skips the batch flow and the advisors, confirms the change, then acts |
+| `move #42 to ready-for-agent` | A **quick state override**: it trusts you, skips both modes and the advisors, confirms the change, then acts |
 
 | What you have | Where to go |
 | --- | --- |
@@ -70,11 +79,19 @@ All of this work makes one artifact good: the **agent brief**. This is the struc
 
 ## Delegated versus reserved
 
-The lead decides categories, reproductions, agent briefs, reporter questions, duplicates, and closing as already implemented. Product direction stays with you: rejecting or accepting an enhancement, reconsidering something in `.out-of-scope/`, conflicting state labels, and a `ready-for-human` call that hinges on your judgement. Those come back as **owner decisions** at the end of the batch, each with a recommendation, worded so one "yes" accepts them all. Anything only the reporter knows becomes a `needs-info` question to the reporter, never a question to you.
+The lead decides categories, reproductions, agent briefs, reporter questions, duplicates, and closing as already implemented. In Batch, product direction stays with you: rejecting or accepting an enhancement, reconsidering something in `.out-of-scope/`, conflicting state labels, and a `ready-for-human` call that hinges on your judgement. Those come back as **owner decisions** at the end of the batch, each with a recommendation, worded so one "yes" accepts them all. In Walk you direct every item anyway, at the recommendation stop. Anything only the reporter knows becomes a `needs-info` question to the reporter, never a question to you.
+
+## Walking one item
+
+A Walk is for the item you want to think through with the agent. Its order is fixed: gather the thread, glossary, ADRs and `.out-of-scope/`; run the redundancy and prior-rejection checks; verify; **stop and recommend**; grill if the item is under-specified; draft the outcome; one advisor pass; **stop and approve**; apply.
+
+If the item already carries triage notes from an earlier session, the Walk opens with an updated picture (what the reporter has answered since, what is still open) before it recommends, and it never asks a resolved question again.
+
+Grilling runs [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling), so a Walk may sharpen `GLOSSARY.md` or add an ADR as decisions land. Those edits stay uncommitted in your working tree and are listed at the approval stop for you to commit. Batch never touches them.
 
 ## One advisor pass before you approve
 
-Between the drafts and your approval, the lead runs one cooperative advisor pass. The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), and each covers every item it applies to, so the pass is at most three agents however big the batch.
+Between the drafts and your approval, the lead runs one cooperative advisor pass. In Walk it runs once, on the final draft after grilling. The advisors are read-only [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each started with a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), and each covers every item it applies to, so the pass is at most three agents however big the batch.
 
 | Advisor | Joins when any item has | Checks |
 | --- | --- | --- |
@@ -82,7 +99,7 @@ Between the drafts and your approval, the lead runs one cooperative advisor pass
 | **Adversary** | A `ready-for-agent` or `ready-for-human` draft | Which case makes the brief's acceptance criteria pass while the issue is still unsolved? |
 | **Precedent Advisor** | A close, rejection or dedupe, or a request that smells familiar | Is this already built, filed, or decided, and does the draft respect that? |
 
-Batch size is never a reason to skip one: a single item gets the same pass as twenty. The lead adopts, adapts or rejects each finding, with no rounds, ballots or vetoes.
+Batch size is never a reason to skip one: a single item gets the same pass as twenty, in either mode. The lead adopts, adapts or rejects each finding, with no rounds, ballots or vetoes.
 
 ## A PR is an issue with attached code
 
@@ -92,8 +109,17 @@ Discovery shows only *external* PRs, because a collaborator's in-progress branch
 
 ## Common questions
 
-**Where did `triage-with-advisors` go, and why doesn't `triage` stop at every issue any more?**
-`triage-with-advisors` was folded into `triage`, and its flow became the default: batch first, one advisor pass, one approval. The old one-item-at-a-time walk with a wait after each recommendation is gone. To act on one issue straight away, use the quick state override ("move #42 to ready-for-agent"), and say "no advisors" or pass `--no-advisors` to skip the pass.
+**Where did `triage-with-advisors` go, and where did the one-at-a-time walk go?**
+`triage-with-advisors` was folded into `triage` as its Batch mode. For a while that was the only flow, and the old walk with a wait after each recommendation was gone. It is back as Walk: name exactly one item. To act on one issue straight away with no walk at all, use the quick state override ("move #42 to ready-for-agent").
+
+**Where is the "what needs attention" list?**
+The three-bucket listing is gone. "What needs attention" now runs Batch over those items directly. To browse the tracker without triaging, use [tickets](https://aihero.dev/skills-tickets).
+
+**Can I walk several issues in a row?**
+A Walk covers one item. Start a separate Walk for each, or run them as a Batch.
+
+**What does a Walk do in a headless run?**
+It stops at the recommendation and reports it. Neither stop is skipped, even if you said `apply`.
 
 **Does it fix the bugs it reproduces, or commit what it writes?**
 No. After approval it writes labels, the outcome comment, closes, and `.out-of-scope/` entries, and nothing else. It never commits or pushes. On a GitHub or GitLab tracker the approval summary warns you up front and the final report lists the `.out-of-scope/` files to commit, because a closing comment links a file whose new entry isn't on the default branch until you push it.
@@ -131,7 +157,9 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 ## It's working if
 
 - Every item it touches ends with exactly one category role and one state role, never zero, and never two conflicting states.
-- You're asked once per batch, and before you approve, `git status` and the tracker are unchanged.
+- In Batch you're asked once, and before you approve, `git status` and the tracker are unchanged.
+- In Walk you make exactly two decisions, at the recommendation and at approval (grilling questions in between are conversation), and the only working-tree changes before approval are the `GLOSSARY.md` or ADR edits it lists for you.
+- A Walk on an item with earlier triage notes opens with what has changed since, and asks nothing already answered.
 - Owner decisions are only product calls, never things the agent or the reporter could answer.
 - The report names which advisors ran, or which trigger didn't fire for each one that didn't.
 - It reproduced the bug, or checked out and ran the PR, before anything reached `ready-for-agent`.
