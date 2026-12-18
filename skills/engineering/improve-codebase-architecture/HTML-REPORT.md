@@ -28,6 +28,7 @@ The architectural review is rendered as a single self-contained HTML file in the
       <header>...</header>
       <section id="candidates" class="space-y-10">...</section>
       <section id="top-recommendation">...</section>
+      <section id="advisor-notes">...</section> <!-- only when the advisor pass ran -->
     </main>
   </body>
 </html>
@@ -102,6 +103,10 @@ Before: a tree of function calls rendered as nested boxes. After: the same tree 
 ## Top recommendation section
 
 One larger card. Candidate name, one sentence on why, anchor link to its card. That's it.
+
+## Advisor notes section
+
+Only when the advisor pass ran. A short list after the Top recommendation: each finding as advisor, candidate, one line on the finding, and its disposition (adopted, adapted or rejected) with the reason. Omit the section entirely when advisors were off.
 
 ## Tone
 
