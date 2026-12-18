@@ -18,10 +18,10 @@ Category: `bug`, `enhancement`. State: `needs-triage`, `needs-info`, `ready-for-
 
 ## Modes
 
-- **Walk**: exactly one named item ("#42", "let's look at #42"). Interactive: two owner stops, one to direct the item and one to approve the outcome. See [Walk](#walk-one-item).
-- **Batch**: several items, a filter, or "what needs attention". Optimised for elapsed time: the lead decides everything it may, and the owner approves once. See [Batch](#batch).
+- **Walk**: exactly one named item ("#42", "let's look at #42"). Interactive: two decision stops, one to direct the item and one to approve the outcome. Grilling rounds between them are a conversation, not a stop. See [Walk](#walk-one-item).
+- **Batch**: several items, a filter, or "what needs attention", even when the filter matches only one item. Optimised for elapsed time: the lead decides everything it may, and the owner approves once. See [Batch](#batch).
 
-Plain words override the rule in either direction: "walk me through these" walks, "batch #42" batches. A Walk covers one item; when the owner asks to walk several, walk the first and offer the next. Browsing the tracker without triaging is `/tickets`, not this skill.
+Plain words override the rule in either direction: "walk me through this" walks, "batch #42" batches. A Walk covers one item; to walk several, the owner starts a separate Walk for each. A direct role change ("move #42 to ready-for-agent") is the [quick state override](#quick-state-override), never a Walk. Browsing the tracker without triaging is `/tickets`, not this skill.
 
 ## Hard limits
 
@@ -91,10 +91,10 @@ Apply in tracker order: labels, comment, then close. Report what was applied, an
 1. **Gather.** Read the item's full thread (body, comments, labels, prior triage notes; for a PR, the diff), `GLOSSARY.md`, ADRs in the areas touched, and every `.out-of-scope/*.md`.
 2. **Check.** Run the redundancy and prior-rejection checks (Batch step 2, items 1 and 2).
 3. **Verify.** Reproduce the bug, or check the PR's diff and run its tests (Batch step 2, item 3).
-4. **Stop: recommend.** If the item carries prior triage notes, open with an updated picture first: what the reporter has answered since, and what is still open. Never re-ask a resolved question. Then give your category and state recommendation with reasoning, the verification result, and where the checks looked. Wait for the owner's direction.
-5. **Grill if under-specified.** Call the Skill tool for "grilling" and "domain-modeling", and grill the item into shape with the owner, a round at a time. `domain-modeling` may sharpen `GLOSSARY.md` and ADRs in the working tree (see Hard limits). Skip this step when the item is already clear.
-6. **Draft and check.** Draft the outcome as in Batch step 2, item 4. Then run exactly one advisor pass on the final draft: the same row table as Batch step 3, the same fresh-context subagents and the same opt-outs. Adopt, adapt or reject each finding.
-7. **Stop: approve.** Show the outcome block (as in Batch step 4), the advisor findings and what you did with each, and any uncommitted `GLOSSARY.md`, ADR or `.out-of-scope/` changes for the owner to commit. Offer the drafted comment in full. Wait for approval, then apply in tracker order and report as Batch step 4 does.
+4. **Stop: recommend.** If the item carries prior triage notes, open with an updated picture first: what the reporter has answered since, and what is still open. Never re-ask a resolved question. Then give your category and state recommendation with reasoning, the verification result, and where the checks looked. If the call is one Batch reserves to the owner (accepting or rejecting an enhancement, reconsidering `.out-of-scope/`, conflicting state labels), name it as a decision the owner must answer here. Wait for the owner's direction. With no owner able to answer (a headless or delegated run, even with "apply"), report the recommendation and stop.
+5. **Grill if under-specified.** Call the Skill tool for "grilling" and "domain-modeling", and grill the item into shape with the owner, a round at a time. Pass in what prior triage notes already resolved, so grilling doesn't ask it again. `domain-modeling` may sharpen `GLOSSARY.md` and ADRs in the working tree (see Hard limits); tell it to edit only, never commit. Skip this step when the item is already clear.
+6. **Draft and check.** Draft the outcome as in Batch step 2, item 4. Then run exactly one advisor pass on the final draft: the same row table as Batch step 3, the same fresh-context subagents and the same opt-outs. Tell the advisors that any uncommitted `GLOSSARY.md` or ADR edits are part of the draft under review, and include their diff in the drafts file so an advisor in a clean copy sees them. Adopt, adapt or reject each finding.
+7. **Stop: approve.** Show the outcome block (as in Batch step 4), the advisor findings and what you did with each, and any uncommitted `GLOSSARY.md`, ADR or `.out-of-scope/` changes for the owner to commit or discard before triaging anything else. Offer the drafted comment in full. Wait for approval, then apply in tracker order and report as Batch step 4 does.
 
 ## Quick state override
 

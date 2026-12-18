@@ -8,8 +8,8 @@ It has two modes, picked from how you ask:
 
 | Mode | You name | How it runs |
 | --- | --- | --- |
-| **Walk** | Exactly one item | Interactive. It gathers context, checks and verifies, then stops to recommend a category and state. You direct it, it grills you if the item is under-specified, drafts the outcome, runs one advisor pass, and stops again for your approval. |
-| **Batch** | Several items, a filter, or "what needs attention" | A single **lead** decides every item it is allowed to decide, one read-only advisor pass checks the drafts, and you approve the batch once. You are interrupted once per batch, not once per issue. |
+| **Walk** | Exactly one item | Interactive (but "move #42 to ..." is the quick override below). It gathers context, checks and verifies, then stops to recommend a category and state. You direct it, it grills you if the item is under-specified, drafts the outcome, runs one advisor pass, and stops again for your approval. |
+| **Batch** | Several items, a filter (even one that matches a single item), or "what needs attention" | A single **lead** decides every item it is allowed to decide, one read-only advisor pass checks the drafts, and you approve the batch once. You are interrupted once per batch, not once per issue. |
 
 Nothing reaches the tracker before your approval in either mode.
 
@@ -22,7 +22,6 @@ You invoke this by typing `/triage` and then describing what you want in plain l
 | `/triage everything that needs attention` | Unlabelled, `needs-triage`, and `needs-info` items with reporter activity, oldest first, as one batch |
 | `/triage #41 #42 #57` | Those items as one batch |
 | `/triage #42` or `let's look at #42` | A Walk through that one item, with two stops: recommend, then approve |
-| `walk me through #41 #42` | A Walk, starting with the first item and offering the next |
 | `batch #42` | One item through the Batch flow, with no stop until approval |
 | `... no advisors`, `skip advisors`, `solo` or `--no-advisors` | The same mode without the advisor pass |
 | `... apply` | Everything the lead may decide is pre-approved; owner decisions are still put to you |
@@ -117,7 +116,10 @@ Discovery shows only *external* PRs, because a collaborator's in-progress branch
 The three-bucket listing is gone. "What needs attention" now runs Batch over those items directly. To browse the tracker without triaging, use [tickets](https://aihero.dev/skills-tickets).
 
 **Can I walk several issues in a row?**
-A Walk covers one item. Say "walk me through #41 #42" and it walks the first, then offers the next.
+A Walk covers one item. Start a separate Walk for each, or run them as a Batch.
+
+**What does a Walk do in a headless run?**
+It stops at the recommendation and reports it. Neither stop is skipped, even if you said `apply`.
 
 **Does it fix the bugs it reproduces, or commit what it writes?**
 No. After approval it writes labels, the outcome comment, closes, and `.out-of-scope/` entries, and nothing else. It never commits or pushes. On a GitHub or GitLab tracker the approval summary warns you up front and the final report lists the `.out-of-scope/` files to commit, because a closing comment links a file whose new entry isn't on the default branch until you push it.
@@ -156,7 +158,7 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 
 - Every item it touches ends with exactly one category role and one state role, never zero, and never two conflicting states.
 - In Batch you're asked once, and before you approve, `git status` and the tracker are unchanged.
-- In Walk you're stopped exactly twice, at the recommendation and at approval, and the only working-tree changes before approval are the `GLOSSARY.md` or ADR edits it lists for you.
+- In Walk you make exactly two decisions, at the recommendation and at approval (grilling questions in between are conversation), and the only working-tree changes before approval are the `GLOSSARY.md` or ADR edits it lists for you.
 - A Walk on an item with earlier triage notes opens with what has changed since, and asks nothing already answered.
 - Owner decisions are only product calls, never things the agent or the reporter could answer.
 - The report names which advisors ran, or which trigger didn't fire for each one that didn't.
