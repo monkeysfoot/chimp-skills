@@ -10,8 +10,8 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
         │
         └── chimp-skills  (this fork)
               ├── renamed: "Matt" / "Matt Pocock" → "Chimp" throughout the skills
-              └── added:   spec-with-advisors, to-spec-with-advisors, triage-with-advisors, implement-with-advisors, implement-spec-with-advisors,
-                           prototype-with-advisors, repo-status, tickets
+              ├── added:   spec, repo-status, tickets
+              └── changed: implement, implement-spec, triage, to-spec, prototype run an advisor pass by default
 ```
 
 **The rename.** Every skill from the upstream plugin now uses the name *chimp* where it used *matt* or *Matt Pocock*:
@@ -26,22 +26,24 @@ mattpocock/skills @ 1f8d61c  (Matt Pocock, MIT)
 
 The rename is cosmetic. It deliberately leaves alone: [`LICENSE`](./LICENSE) (copyright stays with Matt Pocock), [`CHANGELOG.md`](./CHANGELOG.md) (upstream history), the per-skill `CREDITS.md` files, and every URL into upstream (`github.com/mattpocock/...`, `skills.sh/mattpocock/...`, `aihero.dev/...` docs pages), since rewriting a link would break it. Links in `docs/` to `aihero.dev` therefore point at upstream's published pages, under upstream names. `setup-chimp-skills` still refuses to file issues into `mattpocock/skills`.
 
-**The additions.** [`/spec-with-advisors`](./skills/engineering/spec-with-advisors/SKILL.md) turns a build, feature or port brief into one build-ready `SPEC.md`, using one cooperative pass of read-only advisors, then stops. It adapts upstream's `grilling`, `to-spec`, `tdd` and `domain-modeling`; see its [CREDITS.md](./skills/engineering/spec-with-advisors/CREDITS.md).
+**Advisors by default.** `implement`, `implement-spec`, `triage`, `to-spec`, `prototype` and `spec` each run one cooperative pass of read-only advisor subagents that try to break the result before you see it. Say "no advisors" (or "skip advisors", "solo") or pass `--no-advisors` to turn the pass off for a run. [ADR 0003](./.agents/adr/0003-advisor-pass-on-by-default.md) records why.
+
+**The additions.** [`/spec`](./skills/engineering/spec/SKILL.md) turns a build, feature or port brief into one build-ready `SPEC.md`, using one cooperative pass of read-only advisors, then stops. It adapts upstream's `grilling`, `to-spec`, `tdd` and `domain-modeling`; see its [CREDITS.md](./skills/engineering/spec/CREDITS.md).
 
 ```txt
-/spec-with-advisors Add CSV export to the reports page. Admins only. solo
+/spec Add CSV export to the reports page. Admins only. --no-advisors
 ```
 
-[`/triage-with-advisors`](./skills/engineering/triage-with-advisors/SKILL.md) is its companion for the issue tracker: it triages a batch of incoming issues, has read-only advisors check the drafted outcomes, and asks you to approve the batch once before it applies labels, comments and closes. It adapts upstream's `triage`; see its [CREDITS.md](./skills/engineering/triage-with-advisors/CREDITS.md).
+[`/triage`](./skills/engineering/triage/SKILL.md) is reworked as its companion for the issue tracker: it triages a batch of incoming issues, has read-only advisors check the drafted outcomes, and asks you to approve the batch once before it applies labels, comments and closes. It adapts upstream's `triage`; see its [CREDITS.md](./skills/engineering/triage/CREDITS.md).
 
 ```txt
-/triage-with-advisors everything that needs attention
+/triage everything that needs attention
 ```
 
-[`/prototype-with-advisors`](./skills/engineering/prototype-with-advisors/SKILL.md) runs upstream's `prototype`, then has two read-only designers critique it before you see it: a **Creative Designer** who checks the variants are genuinely different and adds the direction the set is missing, and a pragmatic **UX Designer** who does the real task in each one. Logic prototypes get the UX Designer and an Adversary instead. See its [CREDITS.md](./skills/engineering/prototype-with-advisors/CREDITS.md).
+[`/prototype`](./skills/engineering/prototype/SKILL.md) builds upstream's prototype, then has two read-only designers critique it before you see it: a **Creative Designer** who checks the variants are genuinely different and adds the direction the set is missing, and a pragmatic **UX Designer** who does the real task in each one. Logic prototypes get the UX Designer and an Adversary instead. See its [CREDITS.md](./skills/engineering/prototype/CREDITS.md).
 
 ```txt
-/prototype-with-advisors three layouts for the settings page
+/prototype three layouts for the settings page
 ```
 
 To pull upstream changes: `git remote add upstream https://github.com/mattpocock/skills.git && git fetch upstream && git merge upstream/main`, then re-run the rename on whatever arrives.
@@ -75,7 +77,7 @@ claude plugin marketplace add monkeysfoot/chimp-skills
 claude plugin install chimp-skills@chimp
 ```
 
-Restart Claude Code, or run `/reload-plugins` in a running session. The skills appear namespaced: `/chimp-skills:spec-with-advisors`, `/chimp-skills:triage-with-advisors`, `/chimp-skills:ask-chimp`, and so on.
+Restart Claude Code, or run `/reload-plugins` in a running session. The skills appear namespaced: `/chimp-skills:spec`, `/chimp-skills:triage`, `/chimp-skills:ask-chimp`, and so on.
 
 To pick up later changes:
 
@@ -278,25 +280,20 @@ Skills I use daily for code work.
 
 - **[ask-chimp](./skills/engineering/ask-chimp/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
-- **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
-- **[triage-with-advisors](./skills/engineering/triage-with-advisors/SKILL.md)**: Triage a batch of incoming issues in one go. A lead decides each outcome, one concurrent pass of read-only advisors checks the drafts, and you approve the batch once before anything reaches the tracker. New in this fork.
+- **[triage](./skills/engineering/triage/SKILL.md)**: Triage a batch of incoming issues in one go. A lead decides each outcome, one concurrent pass of read-only advisors checks the drafts, and you approve the batch once before anything reaches the tracker. Reworked in this fork.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-chimp-skills](./skills/engineering/setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
-- **[to-spec-with-advisors](./skills/engineering/to-spec-with-advisors/SKILL.md)**: `to-spec` plus one concurrent pass of read-only advisors (Adversary, Designer) on the draft before it is published. Findings are sorted against the conversation, and only gaps it never touched come back to you, in one message. New in this fork.
-- **[spec-with-advisors](./skills/engineering/spec-with-advisors/SKILL.md)**: Turn a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks you only about material choices, runs one concurrent pass of read-only advisors, then stops. New in this fork.
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview: one concurrent pass of read-only advisors (Adversary, Designer) checks the draft, and only gaps the conversation never touched come back to you, in one message.
+- **[spec](./skills/engineering/spec/SKILL.md)**: Turn a build, feature or port brief into one build-ready `SPEC.md`. A lead self-grills the brief, asks you only about material choices, runs one concurrent pass of read-only advisors, then stops. New in this fork.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
-- **[implement-with-advisors](./skills/engineering/implement-with-advisors/SKILL.md)**: `implement` plus one concurrent pass of read-only advisors (Adversary, Test Skeptic, Designer) on the committed diff, resolved with the `code-review` findings in one fix commit. New in this fork.
-- **[implement-spec-with-advisors](./skills/engineering/implement-spec-with-advisors/SKILL.md)**: `implement-spec` plus one concurrent pass of read-only advisors (Adversary, Coverage Advisor, Designer) on the finished integration branch, resolved with the `code-review` findings before the PR is marked ready. New in this fork.
-- **[prototype-with-advisors](./skills/engineering/prototype-with-advisors/SKILL.md)**: `prototype` plus one concurrent pass of read-only advisors before you see it: a Creative Designer and a UX Designer for UI variants, the UX Designer and an Adversary for a logic demo. New in this fork.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with one pass of read-only advisors (Adversary, Test Skeptic, Designer) alongside `/code-review`.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with one pass of read-only advisors (Adversary, Coverage Advisor, Designer) alongside `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Model-invoked**
 
-- **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
+- **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route, critiqued by read-only designer advisors before you see it.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.

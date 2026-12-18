@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed in v2.0.0 and folded into [triage](https://aihero.dev/skills-triage), which now runs the same advisor pass by default (say "no advisors" or pass `--no-advisors` to skip it). The page stays up for reference.
+
 ## What it does
 
 `triage-with-advisors` triages a batch of incoming issues (and external PRs, when your tracker config counts them) and gives each one category role, one state role, and its outcome: an agent brief, specific questions for the reporter, or a closing reason. A single **lead** decides every item it's allowed to decide, then you approve the whole batch once. Nothing reaches the tracker before that approval.

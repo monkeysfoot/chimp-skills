@@ -18,11 +18,19 @@ A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* 
 **Triage role**:
 A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
 
+**Advisor pass**:
+One cooperative, read-only critique of a skill's draft or result by independent advisor subagents, which the **Lead** weighs before handing back. On by default; the user can turn it off.
+_Avoid_: panel, review panel
+
+**Lead**:
+The agent that does a skill's work and owns the final call on every advisor note.
+
 ## Relationships
 
 - An **Issue tracker** holds many **Issues**
 - An **Issue** carries one **Triage role** at a time
 - A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
+- A **Lead** runs at most one **Advisor pass** per skill run and decides what to do with each note
 
 ## Flagged ambiguities
 

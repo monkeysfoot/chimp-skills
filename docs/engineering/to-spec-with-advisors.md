@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed in v2.0.0 and folded into [to-spec](https://aihero.dev/skills-to-spec), which now runs the same advisor pass by default (say "no advisors" or pass `--no-advisors` to skip it). The page stays up for reference.
+
 ## What it does
 
 `to-spec-with-advisors` is [to-spec](https://aihero.dev/skills-to-spec) with one extra step: before the spec reaches your issue tracker, read-only advisors try to break the draft. It synthesises the conversation you just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, checks the test seams with you, writes a draft, runs one concurrent advisory pass, then publishes.

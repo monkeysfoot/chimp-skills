@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed in v2.0.0 and folded into [prototype](https://aihero.dev/skills-prototype), which now runs the same advisor pass by default (say "no advisors" or pass `--no-advisors` to skip it). The page stays up for reference.
+
 ## What it does
 
 `prototype-with-advisors` is [prototype](https://aihero.dev/skills-prototype) with one extra step: after the prototype runs and before you see it, read-only advisors critique it. It builds exactly what `prototype` builds (several radically different UI variants on one route, or a single shareable HTML demo of a state model), then runs one concurrent advisory pass and folds the findings in.
