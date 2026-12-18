@@ -8,7 +8,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 - **[ask-chimp](./ask-chimp/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
-- **[triage](./triage/SKILL.md)**: Triage a batch of incoming issues with one cooperative advisor pass and a single approval before anything is applied.
+- **[triage](./triage/SKILL.md)**: Triage incoming issues: Walk one item interactively or Batch several with a single approval, with one cooperative advisor pass before anything is applied.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-chimp-skills](./setup-chimp-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo.
 - **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation into a spec, run one cooperative read-only advisor pass (Adversary, Designer) on the draft, then publish it to the issue tracker.
