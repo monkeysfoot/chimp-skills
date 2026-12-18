@@ -7,6 +7,8 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
+The user may set a **round size**: a number of questions per round, 1 or more, given as an argument (`/grill-me 1`) or in words ("one at a time"). With a round size, ask at most that many frontier questions per round, choosing the ones whose answers unblock the most, and hold the rest for later rounds. Without one, ask the whole frontier.
+
 Format a round like so:
 
 ```
