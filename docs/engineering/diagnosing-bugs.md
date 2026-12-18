@@ -2,6 +2,8 @@
 
 `diagnosing-bugs` runs a six-phase diagnosis on a hard bug or a performance regression: build a repro, minimise it, rank hypotheses, instrument, fix with a regression test, clean up.
 
+When the fix is risky, a read-only **Adversary** checks it before cleanup: does the regression test go red with the fix reverted, does the root cause explain every symptom, and which other caller does the fix break?
+
 It will not let the agent form a theory until a **tight** feedback loop exists: one named command, already run once, that goes red on *this* bug and green when it is fixed. Given a bug report, a coding agent by default reads code and guesses. This skill blocks that. If no red-capable command exists, there is no Phase 2. That single gate is what the skill is for. Once the loop exists, everything after it (bisection, hypothesis-testing, instrumentation) is mechanical.
 
 ## When to reach for it
@@ -50,9 +52,21 @@ The phases are gates, not a checklist. The agent cannot enter a phase until a sp
 | Into Phase 3 | The repro is reproduced *and* minimised: every remaining element is needed to reproduce the bug |
 | Into Phase 4 | 3–5 ranked, falsifiable hypotheses exist, each stating its prediction, shown to you before any is tested |
 | Into Phase 5 | Probes map to a specific prediction, one variable at a time, every debug log has a tag like `[DEBUG-a4f2]`, so one grep finds them all for cleanup |
+| Into Phase 6 | The advisor pass ran, or its skip cites evidence per condition |
 | Done | The original repro no longer reproduces, the instrumentation is gone, and the commit message names the hypothesis that turned out correct |
 
 Phase 5 has one exception. The agent writes the regression test before the fix, but only if a **correct seam** exists for it: one where the test exercises the real bug pattern as it occurs at the call site. Where the only available seam is too shallow, the skill tells the agent to say so instead of writing a test that gives false confidence. The missing seam is itself a finding, and the agent records it instead of hiding it.
+
+## The advisor pass on the fix
+
+Phases 1 to 4 have the feedback loop as their check. The fix, its regression test and the root-cause claim have none, so Phase 5 may add one cooperative, read-only Adversary. It is gated on a trigger rather than always on, because the skill is model-invoked and often fires on small bugs ([ADR 0004](../../.agents/adr/0004-diagnosing-bugs-gates-its-advisor-pass.md)). The trigger fires when either:
+
+- the fix changes a symbol with callers outside the bug's path, or
+- a Phase 3 hypothesis was never falsified by the loop.
+
+When it fires, the agent writes a redacted drafts file outside the repo, makes a disposable worktree that holds the regression test but not the fix, and dispatches the Adversary as a fresh-context subagent. The Adversary runs code only in that copy, and reports the command and its output. With no correct seam, it reruns the Phase 1 loop command there instead. The agent adopts, adapts or rejects each finding; there is one pass, no rounds. Phase 6 removes the copy and the drafts file. If your harness has no subagents, the agent answers the Adversary's question itself and says so.
+
+When it does not fire, the hand-back shows why: the caller search command and its count for each changed symbol, and the loop result that falsified each hypothesis. Say "no advisors" or pass `--no-advisors` to turn the pass off.
 
 ## Common questions
 
@@ -63,13 +77,13 @@ This is the most-reported problem with the skill. On GPT-5.6-Sol especially, use
 No. It diagnoses one failure you can already name. Its performance branch is for a regression with a symptom (establish a baseline measurement, then bisect, measure first and fix second), not for a proactive sweep. A skill for the proactive version was [proposed and closed](https://github.com/mattpocock/skills/issues/431); no skill does it now.
 
 **Does it stop and ask me before it writes the fix?**
-No. Only Phase 3 has a human checkpoint: the ranked hypothesis list is shown to you before any is tested, and the agent continues with its own ranking if you are away. There is no gate between instrumentation and the fix, so the agent can start writing code before you have agreed with its root cause. [Issue #124](https://github.com/mattpocock/skills/issues/124) asks for that gate and is still open. If you want it, say so when you invoke the skill.
+No. Only Phase 3 has a human checkpoint (the advisor pass is an agent, not you): the ranked hypothesis list is shown to you before any is tested, and the agent continues with its own ranking if you are away. There is no gate between instrumentation and the fix, so the agent can start writing code before you have agreed with its root cause. [Issue #124](https://github.com/mattpocock/skills/issues/124) asks for that gate and is still open. If you want it, say so when you invoke the skill.
 
 **I already ran `/triage` on this bug report. Is this the same work again?**
 Partly, and neither skill says so. As one reader put it: "Triage's step 3 is essentially a shallow, bounded instance of diagnosing-bugs Phase 1–2, but neither file mentions the other." Triage does a bounded "is this actually a bug, and what is the surface" pass; this skill does the thorough version. Running triage first is not wasted, because its verification often gives you most of Phase 1's raw material. But expect this skill to redo that work in full, and expect no cross-reference to tell you so.
 
 **Will the repro output it pastes leak secrets?**
-It might. The skill asks the agent to paste the invocation and its output, and to request artifacts like HAR files, log dumps, and core dumps. No instruction tells the agent to sanitise them. [Issue #674](https://github.com/mattpocock/skills/issues/674) raises exactly this (credentials, tokens, cookies, and personal data copied into a chat, an issue, or a PR) and proposes a redaction guardrail. It is open and unimplemented. Treat redaction as your job for now, particularly before the output goes anywhere public.
+It should not. The skill has the agent write `<REDACTED>` in place of every secret before it shows a command, output or captured artifact, build loops against environment variables, and quote only the signal lines of captures. The same rule covers the advisor brief and drafts file. [Issue #674](https://github.com/mattpocock/skills/issues/674) raised the risk. Still check anything before it goes somewhere public.
 
 **My security scanner flagged this skill as high risk.**
 Snyk flags it, and the flag is a false positive. It is the only skill in the set that ships an executable shell script (`hitl-loop.template.sh`) alongside instructions to run it and to curl a dev server. A shipped `.sh` file, instructions to run it, and outbound HTTP together are enough to trigger a static scanner. The script itself is about 30 lines of `read -r -p` prompts that pause for human input. The scanner rates what the skill could do, not a proven exploit.
@@ -85,6 +99,7 @@ v1.0.0 renamed it to `/diagnosing-bugs`. The old name no longer exists. Anything
 - It shows you a ranked list of 3–5 hypotheses, each with a prediction you could falsify, before it tests any of them.
 - Every debug log it adds carries a tag like `[DEBUG-a4f2]`, and a grep for that tag comes back empty when it declares done.
 - The commit or PR message names which hypothesis was right.
+- On a fix to shared code, or with a hypothesis left standing, it reports what the Adversary found, including a red run with the fix reverted. Otherwise it shows the caller counts and falsifying loop results that justified skipping.
 - When it cannot lock the bug down with a test, it says so instead of writing a shallow one.
 
 ## Where it fits
