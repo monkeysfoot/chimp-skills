@@ -1,0 +1,3 @@
+interface:
+  display_name: "PPMC"
+  short_description: "Push, PR, merge, clean up"
