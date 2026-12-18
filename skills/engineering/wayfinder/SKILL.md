@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. Charting a new map runs one cooperative advisor pass on the drafted tickets; say "no advisors" or pass `--no-advisors` to skip it.
 disable-model-invocation: true
 ---
 
@@ -110,10 +110,28 @@ User invokes with a loose idea.
 
 1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
-6. Stop: charting is one session's work; it hand-resolves nothing.
+3. **Draft and advise.** Run the [advisor pass](#advisor-pass) on a drafts file. Nothing goes on the tracker until every finding has a disposition.
+4. **Create the map** (label `wayfinder:map`) from the settled drafts: Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**, ruled-out work in **Out of scope**.
+5. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other): file the drafted edges, translating each local label to its real id. Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
+6. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
+7. Stop: charting is one session's work; it hand-resolves nothing. Hand back the map's name and link, the frontier tickets by name, and which advisors ran (or "solo pass, no independent agents" / "off by owner request"), with the row condition that didn't fire for each advisor that didn't run.
+
+#### Advisor pass
+
+One cooperative, read-only pass, at charting only: resuming an existing map runs none.
+
+Write the drafts to one file outside the repo (the session scratch or temp directory): the destination, the Notes, each draft ticket with a local label (D1, D2...), its `wayfinder:<type>` and its question, the ordering edges by label ("D1 blocks D3"), and the Not yet specified and Out of scope entries. This file is the shared revision every advisor reads.
+
+| Advisor | Include when | Its question |
+| --- | --- | --- |
+| **Adversary** | Always at charting | Which decision needed for the destination is missing, which ticket is execution rather than a decision, which is too big for one session, and which ordering edge is missing or false? |
+| **Scope Advisor** | The drafts have Out of scope or Not yet specified entries | What sits in the wrong bucket: out-of-scope work the destination needs, or fog that could already be ticketed? |
+
+Include every advisor whose row fires. "No advisors", "skip advisors", "solo" or `--no-advisors` means none.
+
+Dispatch every chosen advisor at once, concurrently, each as a subagent started with a fresh context window, using the briefs in [ADVISORS.md](./ADVISORS.md). Leave the drafts file unchanged until every advisor has reported. If your host cannot run independent subagents, answer each chosen advisor's question yourself, and disclose that in the hand-back.
+
+For each finding, adopt, adapt or reject it, then revise the drafts. You own the final map. One pass per run: no rounds, ballots or vetoes.
 
 ### Work through the map
 
